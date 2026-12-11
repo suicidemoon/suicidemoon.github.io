@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SuicidePokeMoon Handpoke Studio</title>
+<meta name="claude:search" content="Página de un estudio de tatuaje handpoke: portada con fotos de tatuajes en abanico y una luna dibujada con puntos, catálogo filtrable por línea artística, gamas y precios, cómo agendar, políticas y aviso de privacidad. Fondo rosa pálido con títulos serif y acento frambuesa, con modo claro y oscuro. Parecida a un sitio de tatuador o portafolio de estudio.">
+<meta name="theme-color" content="#FFEFF2">
+<script>
+(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem('spm-theme')}catch(e){}
+if(t==='light'||t==='dark')r.classList.add('spm-'+t);else t=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+if(t==='dark')r.classList.add('is-dark')})();
+document.documentElement.classList.add('js');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Karla:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a small, intimate handpoke studio; crafted, tender, a little dark
+   IDEA   a tattoo flash sheet pinned to a pink wall, everything drawn in dots like a handpoke line
+   PICTURE the work fanned out like flash cards over a the logo's crescent moon redrawn in single poked dots
+   COLOUR #FFEFF2 ground, wine ink, raspberry accent; the same at night in deep plum
+   TYPE   Abril Fatface for titles + Karla for text
+   LAYOUT text left, fanned cards right on a laptop; on a phone title, then three cards, then buttons */
+:root{color-scheme:light;--bg:#FFEFF2;--bg2:#ffe0e7;--ink:#2b0d17;--mute:#7a4c5a;--line:#f1c2ce;--dot:#df8ea4;--acc:#b0123f;--on-acc:#FFEFF2;--card:#fffafb;--tile:#f7d2dc;--shadow:rgba(110,20,50,.28)}
+:root.is-dark{color-scheme:dark;--bg:#170c11;--bg2:#211017;--ink:#FFEFF2;--mute:#d8b1bd;--line:#45262f;--dot:#7c3e50;--acc:#ff8fab;--on-acc:#2b0d17;--card:#24131a;--tile:#2c1820;--shadow:rgba(0,0,0,.55)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Karla,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;transition:background-color .5s,color .5s}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+button,a{touch-action:manipulation}
+button{font-family:inherit}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--acc)}
+h1,h2,h3{font-family:"Abril Fatface",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.8vw,50px);margin-bottom:18px}
+h3{font-family:Karla,sans-serif;font-weight:700;font-size:17px;line-height:1.3;letter-spacing:0}
+p{margin:0 0 12px}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:var(--ink);color:var(--bg);padding:10px 16px;text-decoration:none;font-weight:700}
+.skip:focus{top:12px}
+.band{position:relative;padding:clamp(48px,7vw,96px) max(5vw,16px,env(safe-area-inset-right,0px)) clamp(48px,7vw,96px) max(5vw,16px,env(safe-area-inset-left,0px))}
+.alt{background:var(--bg2)}
+.col{max-width:780px;margin:0 auto}
+.wide{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);font-size:17.5px}
+/* costura de puntos entre secciones: se "puncha" de izquierda a derecha */
+.seam::before{content:"";position:absolute;top:0;left:max(5vw,16px);right:max(5vw,16px);height:6px;translate:0 -3px;background:radial-gradient(circle,var(--dot) 1.5px,transparent 2px) 0 50%/12px 6px repeat-x;clip-path:inset(0 100% 0 0);transition:clip-path 1.4s cubic-bezier(.6,0,.2,1)}
+.seam.in::before,.no-io .seam::before{clip-path:inset(0)}
+/* botones */
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:999px;font:700 15px Karla,sans-serif;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer;transition:color .35s,border-color .35s,scale .15s,translate .25s cubic-bezier(.2,.7,.2,1)}
+.btn::before{content:"";position:absolute;left:50%;top:50%;width:140%;aspect-ratio:1;z-index:-1;border-radius:50%;background:var(--acc);transform:translate(-50%,-50%) scale(0);transition:transform .5s cubic-bezier(.65,0,.25,1)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--acc);color:var(--on-acc)}
+.btn:hover::before{transform:translate(-50%,-50%) scale(1)}
+.btn:active{scale:.95}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+/* navegación */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:background-color .5s}
+.nav .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:8px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:8px;margin-right:auto;flex:none;color:var(--ink);text-decoration:none;font-family:"Abril Fatface",serif;font-size:19px;white-space:nowrap}
+.logo-m,.logo-full{display:block;background:var(--ink);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;transition:background-color .3s}
+.logo-m{--m:url(img/logo-luna.png);width:34px;height:34px;flex:none;transition:rotate .6s cubic-bezier(.2,.7,.2,1),background-color .3s}
+.brand:hover .logo-m{rotate:-18deg;background:var(--acc)}
+.logo-full{--m:url(img/logo.png);width:min(220px,60vw);aspect-ratio:832/900;margin:0 auto 18px}
+.logo-full:hover{background:var(--acc)}
+.links{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none}
+.links a{color:var(--ink);font-size:14.5px;white-space:nowrap;padding:12px 0;flex:none;text-decoration:underline dotted 2px;text-decoration-color:transparent;text-underline-offset:7px;transition:text-decoration-color .3s,text-underline-offset .3s,color .2s}
+.links a:hover{color:var(--acc);text-decoration-color:currentColor;text-underline-offset:4px}
+.theme{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:border-color .3s,rotate .5s cubic-bezier(.2,.7,.2,1),scale .15s}
+.theme:hover{border-color:var(--acc);rotate:-25deg}
+.theme:active{scale:.9}
+.theme svg{width:20px;height:20px}
+.i-sun{display:none}
+.is-dark .i-sun{display:block}.is-dark .i-moon{display:none}
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--acc);transform-origin:0 50%;scale:0 1;animation:grow linear both;animation-timeline:scroll()}
+@keyframes grow{to{scale:1 1}}
+@supports not (animation-timeline:scroll()){.progress{display:none}}
+/* portada */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 48px;align-items:center;max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(40px,6vw,80px)}
+.hero .txt{position:relative;z-index:2}
+.kick{font-size:15.5px;color:var(--mute);margin-bottom:12px}
+.hero h1{font-size:clamp(44px,6.6vw,96px);line-height:.95;letter-spacing:-.02em}
+.hero h1 span{display:block}
+.tag{font-family:"Abril Fatface",serif;color:var(--acc);font-size:clamp(20px,2.2vw,26px);margin:16px 0 12px}
+.hero .lead{max-width:440px;margin-bottom:26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stage{position:relative;height:clamp(420px,46vw,600px)}
+.moon{position:absolute;width:118%;max-width:none;aspect-ratio:1;left:-6%;top:50%;translate:0 -50%;z-index:0;overflow:visible}
+.moon circle{fill:var(--acc);opacity:.55}
+.moon .st{fill:var(--acc);opacity:.85}
+.fan{position:absolute;inset:0;z-index:1}
+.card{position:absolute;top:calc(14% + var(--y));left:var(--x);width:40%;margin:0;padding:8px 8px 10px;background:var(--card);border-radius:3px;box-shadow:0 18px 30px -18px var(--shadow),0 1px 0 var(--line);rotate:var(--r);cursor:zoom-in;transition:rotate .5s cubic-bezier(.2,.7,.2,1),translate .5s cubic-bezier(.2,.7,.2,1),box-shadow .4s;z-index:var(--z)}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--tile)}
+.card figcaption{font-size:13px;color:var(--mute);padding-top:7px;text-align:left}
+.card:hover,.card:focus-visible{rotate:0deg;translate:0 -18px;z-index:9;box-shadow:0 30px 40px -20px var(--shadow)}
+/* qué es */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:30px}
+.three>div{padding-top:18px;background:radial-gradient(circle,var(--acc) 2px,transparent 2.5px) 0 0/10px 6px repeat-x}
+.three p{color:var(--mute);font-size:15.5px;margin-top:6px}
+/* líneas */
+.lines{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:10px}
+.line{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:4px;text-align:left;padding:0;cursor:pointer;color:var(--ink);font:inherit;overflow:hidden;transition:border-color .3s,translate .35s cubic-bezier(.2,.7,.2,1),scale .15s,box-shadow .35s}
+.line .ph{position:relative;overflow:hidden}
+.line .ph::after{content:"";position:absolute;inset:18px;border:2px dotted rgba(255,239,242,0);border-radius:2px;transition:inset .45s cubic-bezier(.2,.7,.2,1),border-color .35s}
+.line img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.line .ph,.line .tx,.line .h,.line .ds,.line .go{display:block}
+.line .tx{padding:16px 16px 18px}
+.line .h{font-weight:700;font-size:17px;line-height:1.3}
+.line .ds{color:var(--mute);font-size:14.5px;margin:6px 0 12px}
+.line .go{font-size:14px;font-weight:700;color:var(--acc)}
+.line:hover{translate:0 -6px;border-color:var(--acc);box-shadow:0 22px 30px -22px var(--shadow)}
+.line:hover img{transform:scale(1.06)}
+.line:hover .ph::after{inset:12px;border-color:rgba(255,239,242,.9)}
+.line:active{scale:.98}
+/* galería */
+.ghead{display:flex;justify-content:space-between;align-items:end;gap:18px 24px;flex-wrap:wrap;margin-bottom:26px}
+.ghead h2{margin-bottom:6px}
+.ghead .lead{margin:0}
+.tabs{position:relative;display:flex;gap:4px;flex-wrap:wrap;padding:4px;border:1px solid var(--line);border-radius:28px;background:var(--card)}
+.pill{position:absolute;left:0;top:0;border-radius:999px;background:var(--ink);transition:translate .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),height .45s;z-index:0}
+.tab{position:relative;z-index:1;min-height:42px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 14px Karla,sans-serif;cursor:pointer;white-space:nowrap;transition:color .35s}
+.tab[aria-pressed=true]{color:var(--bg)}
+.tab small{opacity:.6;font-weight:400;margin-left:5px}
+.grid{columns:4 220px;column-gap:10px}
+.tile{position:relative;display:block;width:100%;margin:0 0 10px;padding:0;border:0;border-radius:4px;background:var(--tile);cursor:zoom-in;overflow:hidden;break-inside:avoid}
+.tile img{width:100%;height:auto;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.tile span{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;font:600 14px/1.3 Karla,sans-serif;letter-spacing:.01em;text-align:left;color:#FFEFF2;background:linear-gradient(transparent,rgba(43,13,23,.75))}
+@media(hover:hover){.tile span{opacity:0;translate:0 8px;transition:opacity .35s,translate .35s}.tile:hover span{opacity:1;translate:0}}
+.tile:hover img{transform:scale(1.05)}
+.note{font-size:14px;color:var(--mute);margin-top:18px}
+/* precios con guías de puntos */
+.price{display:grid;grid-template-columns:auto minmax(24px,1fr) auto;align-items:end;gap:4px 12px;padding:20px 0}
+.price .leader{height:6px;margin-bottom:7px;background:radial-gradient(circle,var(--dot) 1.4px,transparent 1.9px) 0 50%/9px 6px repeat-x}
+.price b{font-family:"Abril Fatface",serif;font-weight:400;font-size:clamp(22px,2.6vw,28px);color:var(--acc);white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1}
+.price h3{font-family:"Abril Fatface",serif;font-weight:400;font-size:22px}
+.price p{grid-column:1/-1;color:var(--mute);font-size:15.5px;margin:4px 0 0}
+.aside{border-left:3px dotted var(--acc);padding:4px 0 4px 16px;color:var(--mute);font-size:15px;margin-top:24px}
+/* pasos */
+.steps{list-style:none;padding:0;margin:10px 0 0;counter-reset:s}
+.steps li{position:relative;padding:0 0 28px 62px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-6px;width:40px;height:40px;border:2px dotted var(--acc);border-radius:50%;display:grid;place-items:center;font-family:"Abril Fatface",serif;font-size:18px;color:var(--acc);background:var(--bg2)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:19px;top:40px;bottom:0;width:4px;background:radial-gradient(circle,var(--dot) 1.4px,transparent 1.9px) 50% 0/4px 9px repeat-y}
+.steps h3{font-size:18px}
+.steps p{color:var(--mute);font-size:15.5px;margin:4px 0 0}
+/* políticas */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 48px}
+.pol h3{margin:22px 0 8px}
+.pol ul{margin:0;padding:0;list-style:none}
+.pol li{position:relative;color:var(--mute);font-size:15.5px;margin-bottom:8px;padding-left:18px}
+.pol li::before{content:"";position:absolute;left:2px;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.pol li strong{color:var(--ink)}
+/* opinión */
+.say{background:var(--acc);color:var(--on-acc);text-align:center;overflow:hidden}
+.say h2{color:var(--on-acc)}
+.say .lead{color:var(--on-acc);opacity:.9;max-width:540px;margin:0 auto 26px}
+.say .btn{border-color:var(--on-acc);color:var(--on-acc)}
+.say .btn::before{background:var(--on-acc)}
+.say .btn:hover{color:var(--acc)}
+.say .moon{width:min(520px,90vw);left:auto;right:-140px;top:50%;opacity:.35}
+.say .moon circle,.say .moon .st{fill:var(--on-acc)}
+.say .col{position:relative;z-index:1}
+footer{text-align:center;padding:48px max(5vw,16px);color:var(--mute);font-size:14.5px}
+footer p{margin:4px 0}
+/* foto ampliada */
+dialog{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;overscroll-behavior:contain}
+body:has(dialog[open]){overflow:hidden}
+dialog::backdrop{background:rgba(30,8,16,.93)}
+.lb{height:100%;display:grid;grid-template-rows:1fr auto;place-items:center;padding:16px}
+.lb img{max-height:calc(100vh - 110px);max-width:min(100%,1000px);object-fit:contain;border-radius:3px}
+.lb .bar{display:flex;align-items:center;gap:12px;color:#FFEFF2;padding-top:10px;font-size:14px}
+.lb button{min-width:44px;min-height:44px;border-radius:999px;background:transparent;border:1px solid rgba(255,239,242,.35);color:#FFEFF2;font:600 15px Karla,sans-serif;cursor:pointer;padding:0 14px;transition:background-color .2s,scale .15s}
+.lb button:hover{background:rgba(255,239,242,.12)}
+.lb button:active{scale:.9}
+.lb .x{position:fixed;top:14px;right:14px}
+/* movimiento */
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+@keyframes deal{from{opacity:0;translate:0 160px;rotate:0deg}}
+@keyframes poke{from{opacity:0;transform:scale(0)}}
+@keyframes fade{from{opacity:0}}
+@keyframes tileIn{from{opacity:0;transform:translateY(20px) scale(.96)}}
+@keyframes tileOut{to{opacity:0;transform:translateY(-12px) scale(.96)}}
+@keyframes lbIn{from{opacity:0;transform:scale(.94)}}
+@keyframes lbOut{to{opacity:0;transform:scale(.96)}}
+.txt>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) backwards}
+.txt>:nth-child(2){animation-delay:.08s}.txt>:nth-child(3){animation-delay:.2s}.txt>:nth-child(4){animation-delay:.28s}.txt>:nth-child(5){animation-delay:.36s}
+.card{animation:deal 1s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(.35s + var(--i)*.11s)}
+.moon.anim circle,.moon.anim .st{transform-box:fill-box;transform-origin:center;animation:poke .45s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:calc(.2s + var(--k)*1.6ms)}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),border-color .3s,translate .35s cubic-bezier(.2,.7,.2,1),scale .15s,box-shadow .35s}
+.js .rv.in,.no-io .rv{opacity:1;transform:none}
+.tile{animation:tileIn .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*30ms)}
+.grid.out .tile{animation:tileOut .2s ease-in both}
+dialog[open]::backdrop{animation:fade .3s both}
+dialog[open] .lb{animation:lbIn .35s cubic-bezier(.2,.7,.2,1) both}
+dialog.closing .lb{animation:lbOut .22s ease-in both}
+dialog.closing::backdrop{animation:fade .22s reverse both}
+/* tamaños */
+@media(max-width:980px){.lines{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hero{grid-template-columns:1fr;text-align:center}.hero .lead{margin-inline:auto}.cta{justify-content:center}.stage{height:clamp(300px,78vw,460px);order:2}.txt{order:1}.card{width:46%}.card:nth-child(1),.card:nth-child(5){display:none}.card:nth-child(2){--x:4%}.card:nth-child(3){--x:27%}.card:nth-child(4){--x:50%}.moon{width:100%;left:0}}
+@media(max-width:700px){.three,.two{grid-template-columns:1fr;gap:6px}.three{gap:22px}.grid{columns:2;column-gap:8px}.links .opt,.brand b{display:none}.links{gap:16px;margin-right:auto}.brand{margin-right:0}.price h3{font-size:19px}.say .moon{right:-200px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.seam::before{clip-path:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<nav class="nav" aria-label="Secciones"><div class="in">
+  <a class="brand" href="#main" translate="no"><span class="logo-m" aria-hidden="true"></span><b>SuicidePokeMoon</b></a>
+  <div class="links">
+    <a href="#galeria">Trabajos</a>
+    <a class="opt" href="#lineas">Líneas</a>
+    <a href="#precios">Precios</a>
+    <a href="#proceso">Cómo agendar</a>
+    <a class="opt" href="#politicas">Políticas</a>
+    <a class="opt" href="#privacidad">Privacidad</a>
+  </div>
+  <button class="theme" id="theme" type="button" aria-label="Cambiar a modo oscuro">
+    <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+  </button>
+</div><div class="progress" aria-hidden="true"></div></nav>
+
+<main id="main">
+<header class="hero">
+  <div class="txt">
+    <div class="kick">Handpoke tattoo studio</div>
+    <h1 translate="no"><span>Suicide</span><span>PokeMoon</span></h1>
+    <p class="tag" translate="no">Ignorant Style, Handpoke Soul</p>
+    <p class="lead">Arte crudo, hecho a mano, para gente real. Tatuaje 100&nbsp;% manual, sin máquina eléctrica, en un espacio íntimo y sin prejuicios.</p>
+    <div class="cta"><a class="btn solid mag" href="#galeria">Ver catálogo</a><a class="btn mag" href="#proceso">Cómo agendar</a></div>
+  </div>
+  <div class="stage">
+    <svg class="moon anim" id="moon" viewBox="0 0 200 200" aria-hidden="true"></svg>
+    <div class="fan" id="fan"></div>
+  </div>
+</header>
+
+<section class="band alt seam" id="handpoke"><div class="col">
+  <h2>Qué es el handpoke</h2>
+  <p class="lead">El handpoke es tatuaje por punción manual: cada punto de tinta se deposita a mano, uno por uno, sin máquina eléctrica. Es la técnica más antigua que existe y exige paciencia en lugar de velocidad.</p>
+  <div class="three">
+    <div><h3>Sin ruido ni vibración</h3><p>No hay zumbido de máquina. La sesión es conversacional y el ritmo lo marcas tú.</p></div>
+    <div><h3>Menos trauma en la piel</h3><p>La punción manual es más superficial, así que la zona suele cicatrizar de forma más discreta.</p></div>
+    <div><h3>Trazo con carácter</h3><p>El punto a punto deja una textura irregular que ninguna máquina reproduce. El resultado es parte del lenguaje.</p></div>
+  </div>
+</div></section>
+
+<section class="band seam" id="lineas"><div class="wide">
+  <h2>Líneas artísticas</h2>
+  <div class="lines" id="lines"></div>
+</div></section>
+
+<section class="band alt seam" id="galeria"><div class="wide">
+  <div class="ghead">
+    <div><h2>Trabajos</h2><p class="lead">Piezas tatuadas en el estudio, punto por punto.</p></div>
+    <div class="tabs" id="tabs" role="group" aria-label="Filtrar por línea"><span class="pill" id="pill" aria-hidden="true"></span></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Fotos de piezas reales, con el mismo ajuste de color para todas. Ningún trazo fue retocado.</p>
+</div></section>
+
+<section class="band seam" id="precios"><div class="col">
+  <h2>Gamas y precios</h2>
+  <div class="price"><h3>Gama Básica</h3><span class="leader"></span><b>desde $500</b><p>Hasta 3&nbsp;cm · flash o doodle simple · sesión de 30 a 45&nbsp;minutos. Es la puerta de entrada si es tu primer tatuaje.</p></div>
+  <div class="price"><h3>Gama Intermedia</h3><span class="leader"></span><b>$800 – $1,200</b><p>De 3 a 10&nbsp;cm · diseño personalizado o flash complejo · sesión de 1 a 2&nbsp;horas. Incluye kit de cuidado posterior.</p></div>
+  <div class="price"><h3>Gama Premium</h3><span class="leader"></span><b>desde $1,500</b><p>Brazos y piernas · diseño 100&nbsp;% exclusivo · varias sesiones · seguimiento personalizado. Se cotiza por proyecto.</p></div>
+  <p class="aside">Los precios dependen del tamaño, la zona del cuerpo y el detalle del diseño. La cotización exacta se da por mensaje antes de agendar, nunca el día de la cita.</p>
+</div></section>
+
+<section class="band alt seam" id="proceso"><div class="col">
+  <h2>De la idea a la piel</h2>
+  <ol class="steps">
+    <li><h3>Escribes</h3><p>Me cuentas la idea por mensaje directo: qué quieres, en qué zona y de qué tamaño aproximado. Si ya viste un flash, basta con decirme cuál.</p></li>
+    <li><h3>Cotizamos</h3><p>Te doy el precio cerrado y la duración estimada de la sesión. Aquí resolvemos dudas sobre dolor, cuidados y colocación.</p></li>
+    <li><h3>Apartas la fecha</h3><p>La cita queda confirmada con un anticipo del 30&nbsp;%, que se descuenta del total el día de la sesión.</p></li>
+    <li><h3>Nos vemos</h3><p>Sesión en el estudio, con material estéril y desechable. Antes de empezar firmas el consentimiento informado.</p></li>
+    <li><h3>Cuidamos la cicatrización</h3><p>Te vas con las indicaciones por escrito y te escribo a los días siguientes para ver cómo va.</p></li>
+  </ol>
+</div></section>
+
+<section class="band seam pol" id="politicas"><div class="wide" style="max-width:1000px">
+  <h2>Citas, anticipos y entrega</h2>
+  <div class="two">
+    <div>
+      <h3>Requisitos</h3>
+      <ul><li>Solo se tatúa a personas mayores de 18 años, con identificación oficial vigente. No hay excepciones.</li><li>No se tatúa a personas bajo efectos de alcohol o de alguna otra sustancia.</li><li>Antes de la sesión firmas un consentimiento informado donde declaras alergias, condiciones médicas y medicación en curso.</li></ul>
+      <h3>Anticipo y reprogramación</h3>
+      <ul><li>La fecha se aparta con un anticipo del 30&nbsp;% del total cotizado. Se descuenta del pago final.</li><li>Puedes reprogramar sin costo avisando con al menos 48 horas de anticipación. El anticipo se respeta una sola vez.</li><li>Si cancelas con menos de 48 horas o no te presentas, el anticipo no se devuelve: ese tiempo de agenda ya no se puede revender.</li><li>Si yo necesito reprogramar, te aviso en cuanto lo sepa y el anticipo se conserva íntegro o se devuelve completo, como prefieras.</li></ul>
+    </div>
+    <div>
+      <h3>Entrega del trabajo y retoques</h3>
+      <ul><li>El trabajo se entrega terminado el mismo día, salvo los proyectos de Gama Premium, que se acuerdan por sesiones.</li><li>Te entrego por escrito las indicaciones de cuidado posterior. La Gama Intermedia y la Premium incluyen el kit de cuidado.</li><li>Un retoque dentro de los primeros 3 meses no tiene costo, siempre que se hayan seguido las indicaciones de cuidado.</li><li>No se cubren retoques por exposición al sol, albercas, mar o rascado durante la cicatrización.</li></ul>
+      <h3>Formas de pago</h3>
+      <ul><li>Efectivo y transferencia electrónica. El anticipo siempre por transferencia, para que quede comprobante.</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt seam pol" id="privacidad"><div class="wide" style="max-width:1000px">
+  <h2>Qué datos pido y qué hago con ellos</h2>
+  <p class="lead">SuicidePokeMoon, estudio de tatuaje operado por Erika Monserrat Cárdenas Luna, con domicilio en la alcaldía Iztacalco, Ciudad de México, es responsable del tratamiento de tus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.</p>
+  <div class="two">
+    <div>
+      <h3>Datos que recabo</h3>
+      <ul><li><strong>De identificación y contacto:</strong> nombre completo, fecha de nacimiento, teléfono y cuenta de red social desde la que escribes.</li><li><strong>Datos sensibles de salud:</strong> alergias, condiciones médicas relevantes, medicación en curso y embarazo. La ley los considera sensibles y por eso se recaban solo mediante tu consentimiento expreso por escrito en el consentimiento informado.</li><li><strong>Gráficos:</strong> fotografías del tatuaje terminado y de su cicatrización.</li></ul>
+      <h3>Para qué los uso</h3>
+      <ul><li>Valorar si el procedimiento es seguro para ti y adaptar la sesión a tu caso.</li><li>Agendar, confirmar y dar seguimiento a tu cita y a la cicatrización.</li><li>Emitir el comprobante del anticipo y del pago final.</li><li>Difundir el trabajo en redes sociales, <strong>únicamente si lo autorizas por separado</strong>. Puedes negarte y agendar igual.</li></ul>
+      <h3>Con quién los comparto</h3>
+      <ul><li>Con nadie. No vendo, cedo ni transfiero tus datos a terceros. La única excepción sería un requerimiento de una autoridad competente.</li></ul>
+    </div>
+    <div>
+      <h3>Cuánto los conservo y cómo los protejo</h3>
+      <ul><li>Los consentimientos informados se conservan 5 años por si surge cualquier aclaración sobre el procedimiento. Los datos de contacto, mientras exista relación.</li><li>Se resguardan en almacenamiento cifrado con acceso restringido únicamente a la responsable del estudio.</li></ul>
+      <h3>Tus derechos ARCO</h3>
+      <ul><li>Puedes pedirme en cualquier momento <strong>acceder</strong> a tus datos, <strong>rectificarlos</strong> si son inexactos, <strong>cancelarlos</strong> cuando ya no sean necesarios u <strong>oponerte</strong> a un uso concreto, como la publicación de fotografías.</li><li>Para ejercerlos escríbeme por mensaje directo o al correo del estudio. Respondo en un plazo máximo de 20 días hábiles.</li><li>Puedes revocar tu consentimiento en cualquier momento, sin que eso afecte los servicios ya prestados.</li></ul>
+      <p class="aside">Cualquier cambio a este aviso se publica en esta misma página, con la fecha de la última actualización.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band say" id="opinion">
+  <svg class="moon" id="moon2" viewBox="0 0 200 200" aria-hidden="true"></svg>
+  <div class="col">
+    <h2>Cuéntame cómo te fue</h2>
+    <p class="lead">Si ya te tatuaste conmigo, tu comentario me sirve para mejorar el estudio y le sirve a quien está decidiendo. Son seis preguntas y toma menos de dos minutos.</p>
+    <a class="btn mag" href="https://www.instagram.com/suicidepokemoon/">Dejar un comentario</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a class="logo-full" href="#main" translate="no" aria-label="SuicidePokeMoon, volver arriba"></a>
+  <p>Iztacalco, Ciudad de México · Cita previa</p>
+  <p>Instagram y TikTok: <a href="https://www.instagram.com/suicidepokemoon/">@suicidepokemoon</a></p>
+  <p style="font-size:13px;margin-top:14px">Estudio unipersonal a cargo de Erika Monserrat Cárdenas Luna. <a href="#politicas">Políticas de citas y entrega</a> · <a href="#privacidad">Aviso de privacidad</a></p>
+</footer>
+
+<dialog id="lb" aria-label="Foto ampliada"><div class="lb">
+  <button class="x" id="lbx" aria-label="Cerrar"><span aria-hidden="true">✕</span></button>
+  <img id="lbimg" alt="">
+  <div class="bar"><button id="lbp" aria-label="Foto anterior"><span aria-hidden="true">←</span></button><span id="lbc" aria-live="polite"></span><button id="lbn" aria-label="Foto siguiente"><span aria-hidden="true">→</span></button></div>
+</div></dialog>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const quiet=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root=document.documentElement;
+// Fotos reencuadradas con el tatuaje al centro (Ajuste de fotos/reencuadrar.py).
+const L={animal:{n:'Ignorant Animals',d:'Animales con trazo naive e infantil: gatos, zorros, perros. La línea insignia del estudio.',c:'animal-maneki'},
+typo:{n:'Typo',d:'Letras, frases cortas y palabras con tipografía simple o a mano alzada.',c:'typo-ame-morte'},
+doodle:{n:'Doodles',d:'Diseños abstractos, caras sonrientes, estrellas y garabatos espontáneos.',c:'manos-anillos-1'},
+flash:{n:'Flash',d:'Diseños exclusivos de Luna, disponibles por tiempo y piezas limitadas. Una vez tomados, no se repiten.',c:'flash-polilla'}};
+const P=[
+['flash-polilla-estrella','flash','Polilla y estrella'],['animal-maruchan','animal','Gato en vaso de sopa'],['typo-part-of-me','typo','Part of me'],['doodle-ojo','doodle','Ojo y constelación'],
+['animal-gato-mapa','animal','Gatos y línea punteada'],['flash-flores','flash','Campanillas'],['typo-ame-morte','typo','Ame morte'],['animal-gato-dormido','animal','Mona china con gato'],
+['flash-espinas','flash','Espinas y corazón'],['doodle-mano','doodle','Mano'],['animal-conejo-ventana','animal','Conejo en ventana'],['flash-daga-luna','flash','Daga y luna'],
+['typo-gekko','typo','月光, luz de luna'],['flash-polilla','flash','Polilla'],['animal-maneki','animal','Maneki neko'],['doodle-luna-sol','doodle','Luna y sol'],
+['flash-ojo-cuello','flash','Ojo radiante'],['animal-gato-diablo','animal','Gato diablito'],['typo-wtth','typo','Letras'],['flash-dragon','flash','Dragón y espada'],
+['doodle-carita','doodle','Carita y espiral'],['typo-666','typo','666'],['flash-barco-luna','flash','Barco y luna'],
+['doodle-circulo','doodle','Círculo de flamas'],['flash-pulsera','flash','Pulsera de enredadera'],['typo-mano','typo','Letras en la mano'],['doodle-corazon','doodle','Corazón'],
+['flash-pie','flash','Estrella en el pie'],['doodle-estrella','doodle','Estrella'],['doodle-infinito','doodle','Infinito'],['doodle-linea','doodle','Líneas'],
+['manos-anillos-1','doodle','Doodles en los dedos'],['manos-anillos-2','doodle','Ramas en los dedos']];
+const D={"animal-conejo-ventana":[694,555],"animal-gato-diablo":[713,892],"animal-gato-dormido":[823,1029],"animal-gato-mapa":[720,900],"animal-maneki":[583,583],"animal-maruchan":[604,755],"doodle-carita":[487,390],"doodle-circulo":[487,390],"doodle-corazon":[309,386],"doodle-estrella":[390,487],"doodle-infinito":[487,390],"doodle-linea":[487,390],"doodle-luna-sol":[519,415],"doodle-mano":[660,825],"doodle-ojo":[857,686],"flash-barco-luna":[618,772],"flash-daga-luna":[880,1100],"flash-dragon":[825,1031],"flash-espinas":[880,1100],"flash-flores":[825,1031],"flash-ojo-cuello":[643,804],"flash-pie":[494,618],"flash-polilla":[645,806],"flash-polilla-estrella":[741,926],"flash-pulsera":[411,514],"manos-anillos-1":[825,1031],"manos-anillos-2":[825,1031],"typo-666":[260,325],"typo-ame-morte":[412,515],"typo-gekko":[388,485],"typo-mano":[579,723],"typo-part-of-me":[880,1100],"typo-wtth":[975,780]};
+const src=k=>'img/'+k+'.jpg';
+const img=(k,alt,lazy,extra)=>'<img src="'+src(k)+'" width="'+D[k][0]+'" height="'+D[k][1]+'" alt="'+esc(alt)+'" decoding="async"'+(lazy?' loading="lazy"':'')+(extra||'')+'>';
+const name=k=>{const b=k.replace(/^f-/,'');const p=P.find(p=>p[0]===k||p[0]===b||p[0]===''+b);return p?p[2]:''};
+
+// La luna del logo, redibujada con puntos como una línea de handpoke:
+// creciente con cráteres, sombreado punteado hacia la orilla, estrellas y la aguja.
+function moon(svg,gap,seed){let s=seed;const r=()=>(s=s*16807%2147483647)/2147483647;
+ const O=[100,100,92],I=[127,79,65],C=[[42,54,9.5],[37,117,12],[85,156,11.5],[137,160,7.6]];
+ const d=(x,y,c)=>Math.hypot(x-c[0],y-c[1]);
+ const dots=[],cell=gap,grid=new Map(),key=(x,y)=>Math.floor(x/cell)+','+Math.floor(y/cell);
+ const free=(x,y,g)=>{const cx=Math.floor(x/cell),cy=Math.floor(y/cell);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const b=grid.get((cx+i)+','+(cy+j));if(b)for(const q of b)if(Math.hypot(q[0]-x,q[1]-y)<g)return false}return true};
+ const add=(x,y,rad,k)=>{dots.push([x,y,rad,k]);const kk=key(x,y);(grid.get(kk)||grid.set(kk,[]).get(kk)).push([x,y])};
+ // creciente
+ for(let t=0;t<9000;t++){const x=8+r()*184,y=8+r()*184,dO=d(x,y,O);
+  if(dO>O[2]||d(x,y,I)<I[2]||C.some(c=>d(x,y,c)<c[2]+3.2))continue;
+  const rim=Math.max(0,1-(O[2]-dO)/22)*(x<120?1:.35);   // se desvanece hacia la orilla, más a la izquierda
+  if(r()<rim*rim*.75)continue;
+  const g=gap*(1+rim*.9);if(!free(x,y,g))continue;
+  add(x,y,(1.55-rim*.8)*(.8+r()*.4),Math.atan2(y-100,x-100))}
+ dots.sort((p,q)=>((p[3]+5.2)%6.283)-((q[3]+5.2)%6.283));
+ const extra=[];
+ // borde de los cráteres
+ for(const c of C)for(let a=0;a<6.28;a+=2.6/c[2])extra.push([c[0]+Math.cos(a)*(c[2]+.6),c[1]+Math.sin(a)*(c[2]+.6),.85,0]);
+ // aguja: punta, cuerpo, guarda y argolla
+ const A=[60,121],B=[188,51],L=Math.hypot(B[0]-A[0],B[1]-A[1]),ux=(B[0]-A[0])/L,uy=(B[1]-A[1])/L,nx=-uy,ny=ux;
+ const at=(t,o)=>[A[0]+ux*L*t+nx*o,A[1]+uy*L*t+ny*o];
+ for(let t=0;t<=1;t+=2.4/L){let w=t<.2?t/.2*3.4:t<.66?4.6:t<.7?2:.0;
+  if(t>.2&&t<.66){extra.push([...at(t,w),1.1,0],[...at(t,-w),1.1,0]);if(t<.42&&r()<.55)extra.push([...at(t,(r()-.5)*w*1.4),.8,0])}
+  else{const[x,y]=at(t,0);extra.push([x,y,t<.2?.75+w*.15:.75,0]);if(w>1.5&&t<.2){extra.push([...at(t,w*.8),.75,0],[...at(t,-w*.8),.75,0])}}}
+ for(const t of [.2,.66])for(let o=-4.6;o<=4.6;o+=2.3)extra.push([...at(t,o),1.1,0]);
+ for(let o=-7;o<=7;o+=2.4){const[x,y]=at(.72,o);extra.push([x,y,1,0])}
+ for(let a=0;a<6.28;a+=.7){const[x,y]=at(1.025,0);extra.push([x+Math.cos(a)*3.2,y+Math.sin(a)*3.2,.8,0])}
+ // rombo en contorno de puntos
+ const R=[[168,51],[174,64],[168,77],[162,64]];for(let i=0;i<4;i++){const p=R[i],q=R[(i+1)%4];for(let t=0;t<1;t+=.2)extra.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,.9,0])}
+ const star=(x,y,m)=>'M'+x+','+(y-m)+'Q'+x+','+y+' '+(x+m*.8)+','+y+'Q'+x+','+y+' '+x+','+(y+m)+'Q'+x+','+y+' '+(x-m*.8)+','+y+'Q'+x+','+y+' '+x+','+(y-m)+'Z';
+ const S=[[151,93,12],[122,115,8.5],[93,49,5],[161,115,3.2],[80,74,2],[143,140,2.2]];
+ let k=0;svg.innerHTML=dots.concat(extra).map(p=>'<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+p[2].toFixed(2)+'" style="--k:'+(k++)+'"/>').join('')
+  +S.map((q,i)=>'<path class="st" d="'+star(...q)+'" style="--k:'+(k+i*12)+'"/>').join('')}
+moon(document.getElementById('moon'),3.1,7);moon(document.getElementById('moon2'),4.2,19);
+
+// Abanico de la portada.
+const fanK=['flash-espinas','flash-polilla-estrella','animal-gato-diablo','flash-flores','animal-maneki'];
+const pose=[[-13,0,26,1],[-6,15,-2,2],[0,30,-14,5],[7,45,-2,3],[13,60,26,1]];
+const fan=document.getElementById('fan');
+fan.innerHTML=fanK.map((k,i)=>{const[r,x,y,z]=pose[i];return '<figure class="card" tabindex="0" role="button" aria-label="Ampliar: '+esc(name(k))+'" data-k="'+k+'" style="--r:'+r+'deg;--x:'+x+'%;--y:'+y+'px;--z:'+z+';--i:'+i+'">'+img(k,name(k),false,i>0&&i<4?' fetchpriority="high"':'')+'<figcaption>'+esc(name(k))+'</figcaption></figure>'}).join('');
+
+// Tema claro u oscuro.
+const tbtn=document.getElementById('theme'),meta=document.querySelector('meta[name=theme-color]');
+// El visor de Claude controla data-theme; el botón usa su propia clase spm-light / spm-dark, que manda sobre él.
+const dark=()=>root.classList.contains('spm-dark')||(!root.classList.contains('spm-light')&&(root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches));
+function syncTheme(){const d=dark();root.classList.toggle('is-dark',d);tbtn.setAttribute('aria-label',d?'Cambiar a modo claro':'Cambiar a modo oscuro');meta.content=d?'#170c11':'#FFEFF2'}
+tbtn.addEventListener('click',()=>{const n=dark()?'light':'dark';root.classList.remove('spm-light','spm-dark');root.classList.add('spm-'+n);try{localStorage.setItem('spm-theme',n)}catch(e){}syncTheme();movePill()});
+new MutationObserver(syncTheme).observe(root,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',syncTheme);
+syncTheme();
+
+// Líneas, filtros y galería.
+let cat='todo',shown=P,cur=0,swap=0;
+const grid=document.getElementById('grid'),tabs=document.getElementById('tabs'),lines=document.getElementById('lines'),pill=document.getElementById('pill');
+lines.innerHTML=Object.entries(L).map(([k,v])=>'<button class="line" data-c="'+k+'"><span class="ph">'+img(v.c,'',true)+'</span><span class="tx"><span class="h">'+esc(v.n)+'</span><span class="ds">'+esc(v.d)+'</span><span class="go">Ver '+P.filter(p=>p[1]===k).length+' trabajos</span></span></button>').join('');
+const count=k=>k==='todo'?P.length:P.filter(p=>p[1]===k).length;
+tabs.insertAdjacentHTML('beforeend',[['todo','Todo']].concat(Object.entries(L).map(([k,v])=>[k,v.n])).map(([k,n])=>'<button class="tab" data-c="'+k+'" aria-pressed="false">'+esc(n)+'<small>'+count(k)+'</small></button>').join(''));
+function movePill(){const a=tabs.querySelector('[aria-pressed=true]');if(!a)return;pill.style.width=a.offsetWidth+'px';pill.style.height=a.offsetHeight+'px';pill.style.translate=a.offsetLeft+'px '+a.offsetTop+'px'}
+function drawGrid(){shown=cat==='todo'?P:P.filter(p=>p[1]===cat);grid.innerHTML=shown.map((p,i)=>'<button class="tile" style="--i:'+Math.min(i,16)+'" data-i="'+i+'" aria-label="Ampliar: '+esc(p[2])+'">'+img(p[0],p[2],true)+'<span aria-hidden="true">'+esc(p[2])+'</span></button>').join('')}
+function setCat(c,url){cat=c;tabs.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));movePill();clearTimeout(swap);
+ if(url&&!quiet&&grid.children.length){grid.classList.add('out');swap=setTimeout(()=>{drawGrid();grid.classList.remove('out')},200)}else drawGrid();
+ if(url){try{history.replaceState(null,'','#'+(c==='todo'?'galeria':'trabajos-'+c))}catch(e){}}}
+function fromHash(){const m=/^#trabajos-(\w+)$/.exec(location.hash);if(m&&L[m[1]]){setCat(m[1]);document.getElementById('galeria').scrollIntoView()}}
+window.addEventListener('hashchange',fromHash);
+const ro=new ResizeObserver(movePill);ro.observe(tabs);
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)setCat(b.dataset.c,true)});
+lines.addEventListener('click',e=>{const b=e.target.closest('.line');if(!b)return;setCat(b.dataset.c,true);document.getElementById('galeria').scrollIntoView()});
+
+// Foto ampliada.
+const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbc=document.getElementById('lbc');
+let list=P,closing=0;
+function show(i,dir){cur=(i+list.length)%list.length;const p=list[cur];lbimg.src=src(p[0]);lbimg.alt=p[2];lbc.textContent=p[2]+' · '+(cur+1)+' de '+list.length;
+ if(dir&&!quiet&&lbimg.animate)lbimg.animate([{opacity:0,transform:'translateX('+(dir*40)+'px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.7,.2,1)'})}
+function openLb(l,i){list=l;show(i);try{lb.showModal()}catch(err){lb.setAttribute('open','')}}
+function closeLb(){if(!lb.open||closing)return;if(quiet){lb.close();return}lb.classList.add('closing');closing=setTimeout(()=>{lb.classList.remove('closing');lb.close();closing=0},220)}
+grid.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)openLb(shown,+t.dataset.i)});
+const fanList=fanK.map(k=>[k,'',name(k)]);
+fan.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openLb(fanList,fanK.indexOf(c.dataset.k))});
+fan.addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openLb(fanList,fanK.indexOf(c.dataset.k))}});
+lb.addEventListener('cancel',e=>{e.preventDefault();closeLb()});
+document.getElementById('lbp').onclick=()=>show(cur-1,-1);
+document.getElementById('lbn').onclick=()=>show(cur+1,1);
+document.getElementById('lbx').onclick=closeLb;
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb'))closeLb()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1,-1);if(e.key==='ArrowRight')show(cur+1,1)});
+
+// Botones magnéticos: siguen un poco al cursor.
+if(!quiet&&matchMedia('(pointer: fine)').matches){document.querySelectorAll('.mag').forEach(b=>{
+ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=((e.clientX-r.left-r.width/2)*.22).toFixed(1)+'px '+((e.clientY-r.top-r.height/2)*.3).toFixed(1)+'px'});
+ b.addEventListener('pointerleave',()=>{b.style.translate='0 0'})})}
+
+// Entrada y salida al hacer scroll.
+const groups=[['#handpoke h2,#handpoke .lead,.three>div',100],['#lineas h2,.line',100],['.ghead',0],['#precios h2,.price,#precios .aside',90],['#proceso h2,.steps li',90],['.pol h2,.pol .lead,.pol .two>div,.pol .aside',90],['#opinion h2,#opinion .lead,#opinion .btn',100],['footer>*',60]];
+const rv=[];groups.forEach(([sel,step])=>document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',(i*step)/1000+'s');rv.push(el)}));
+const seams=[...document.querySelectorAll('.seam')];
+if(quiet||!('IntersectionObserver' in window)){root.classList.add('no-io')}
+else{const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{rootMargin:'0px 0px -6% 0px',threshold:.05});rv.concat(seams).forEach(el=>io.observe(el))}
+setCat('todo');fromHash();
+}
+</script>
+</body>
+</html>
