@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>SuicidePokeMoon · Presentación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Misma identidad que la página: rosa #FFEFF2, vino, frambuesa, Abril Fatface + Karla, luna de puntos del logo. */
+@page{size:1920px 1080px;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Karla,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.s{position:relative;width:1920px;height:1080px;overflow:hidden;page-break-after:always;break-after:page}
+.s:last-child{page-break-after:auto;break-after:auto}
+.dark{background:#170c11;color:#FFEFF2}
+.light{background:#FFEFF2;color:#2b0d17}
+h1,h2,.serif{font-family:"Abril Fatface",Georgia,serif;font-weight:400;margin:0;letter-spacing:-.015em;line-height:.95}
+.moon{position:absolute;overflow:visible}
+.moon circle,.moon .st{fill:var(--c)}
+.dark .moon{--c:#ff8fab}
+.light .moon{--c:#df8ea4}
+.dots{height:8px;background:radial-gradient(circle,currentColor 2.6px,transparent 3.2px) 0 50%/16px 8px repeat-x}
+
+/* 1 · portada */
+.date{position:absolute;top:96px;right:0;background:#ff8fab;color:#2b0d17;font:700 34px Karla;padding:30px 56px 30px 48px}
+.s1 .txt{position:absolute;left:150px;top:250px;width:1050px;z-index:2}
+.kick{font-size:34px;color:#d8b1bd;margin-bottom:26px}
+.s1 h1{font-size:188px}
+.s1 .tag{font-family:"Abril Fatface",serif;font-size:52px;color:#ff8fab;margin:34px 0 70px}
+.course{display:inline-block;font:700 60px/1.1 Karla;color:#FFEFF2}
+.course .dots{color:#ff8fab;margin-top:14px}
+.who{font-size:38px;color:#d8b1bd;margin-top:48px}
+.who b{color:#FFEFF2;font-weight:600}
+.s1 .logo{position:absolute;right:150px;bottom:120px;width:520px;z-index:2}
+.s1 .moon{width:1150px;right:-260px;top:-90px;opacity:.22}
+
+/* 2 y 3 · QR */
+.qr{text-align:center;padding-top:110px}
+.qr h2{font-size:108px;position:relative;z-index:2}
+.qr .sub{font-size:40px;color:#7a4c5a;margin:26px 0 56px;position:relative;z-index:2}
+.card{position:relative;z-index:2;display:inline-block;background:#fff;padding:40px;border-radius:14px;box-shadow:0 30px 60px -30px rgba(110,20,50,.45)}
+.card::before{content:"";position:absolute;inset:-18px;border:4px dotted #b0123f;border-radius:26px}
+.card img{display:block;width:500px;height:500px}
+.url{font:700 46px Karla;color:#b0123f;margin-top:56px;position:relative;z-index:2}
+.qr .moon{width:900px;opacity:.5}
+.s2 .moon{left:-420px;bottom:-330px}
+.s3 .moon{right:-420px;bottom:-330px}
+.s3{background:#ffe0e7}
+
+/* 4 · gracias */
+.s4{display:grid;place-items:center;text-align:center}
+.s4 .in{position:relative;z-index:2}
+.s4 .luna{width:200px;margin:0 auto 50px}
+.s4 h2{font-size:112px;line-height:1.02}
+.s4 .p{font-size:56px;font-family:"Abril Fatface",serif;color:#ff8fab;margin-top:34px}
+.s4 .ig{font:600 40px Karla;color:#d8b1bd;margin-top:80px}
+.s4 .moon{width:1500px;left:210px;top:-210px;opacity:.12}
+</style>
+</head>
+<body>
+
+<section class="s dark s1">
+  <svg class="moon" data-gap="5" data-seed="7" viewBox="0 0 200 200" aria-hidden="true"></svg>
+  <div class="date">Diciembre, 2026</div>
+  <div class="txt">
+    <div class="kick">Handpoke tattoo studio · Iztacalco, CDMX</div>
+    <h1>Suicide<br>PokeMoon</h1>
+    <p class="tag">Ignorant Style, Handpoke Soul</p>
+    <div class="course">Modelos de Negocios digitales<div class="dots"></div></div>
+    <p class="who">Founder: <b>Erika Monserrat Cárdenas Luna</b></p>
+  </div>
+  <img class="logo" src="logo-rosa.png" alt="Logo de SuicidePokeMoon">
+</section>
+
+<section class="s light qr s2">
+  <svg class="moon" data-gap="4.4" data-seed="19" viewBox="0 0 200 200" aria-hidden="true"></svg>
+  <h2>Todo el catálogo, punto por punto</h2>
+  <p class="sub">Escanéalo y elige tu próximo tatuaje</p>
+  <div class="card"><img src="qr-pagina.svg" alt="Código QR a suicidemoon.github.io"></div>
+  <div class="url">suicidemoon.github.io</div>
+</section>
+
+<section class="s light qr s3">
+  <svg class="moon" data-gap="4.4" data-seed="23" viewBox="0 0 200 200" aria-hidden="true"></svg>
+  <h2>Pon tu punto</h2>
+  <p class="sub">Dime qué le mejorarías a la página: seis preguntas, dos minutos</p>
+  <div class="card"><img src="qr-opinion.svg" alt="Código QR al formulario de opiniones"></div>
+  <div class="url">forms.gle/W63r45Lno15BCzem8</div>
+</section>
+
+<section class="s dark s4">
+  <svg class="moon" data-gap="5.5" data-seed="31" viewBox="0 0 200 200" aria-hidden="true"></svg>
+  <div class="in">
+    <img class="luna" src="luna-rosa.png" alt="">
+    <h2>Gracias por llegar<br>hasta el último punto</h2>
+    <p class="p">Arte crudo, hecho a mano, para gente real.</p>
+    <p class="ig">@suicidepokemoon en Instagram y TikTok</p>
+  </div>
+</section>
+
+<script>
+function moon(svg,gap,seed){let s=seed;const r=()=>(s=s*16807%2147483647)/2147483647;
+ const O=[100,100,92],I=[127,79,65],C=[[42,54,9.5],[37,117,12],[85,156,11.5],[137,160,7.6]];
+ const d=(x,y,c)=>Math.hypot(x-c[0],y-c[1]);
+ const dots=[],cell=gap,grid=new Map(),key=(x,y)=>Math.floor(x/cell)+','+Math.floor(y/cell);
+ const free=(x,y,g)=>{const cx=Math.floor(x/cell),cy=Math.floor(y/cell);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const b=grid.get((cx+i)+','+(cy+j));if(b)for(const q of b)if(Math.hypot(q[0]-x,q[1]-y)<g)return false}return true};
+ const add=(x,y,rad,k)=>{dots.push([x,y,rad,k]);const kk=key(x,y);(grid.get(kk)||grid.set(kk,[]).get(kk)).push([x,y])};
+ // creciente
+ for(let t=0;t<9000;t++){const x=8+r()*184,y=8+r()*184,dO=d(x,y,O);
+  if(dO>O[2]||d(x,y,I)<I[2]||C.some(c=>d(x,y,c)<c[2]+3.2))continue;
+  const rim=Math.max(0,1-(O[2]-dO)/22)*(x<120?1:.35);   // se desvanece hacia la orilla, más a la izquierda
+  if(r()<rim*rim*.75)continue;
+  const g=gap*(1+rim*.9);if(!free(x,y,g))continue;
+  add(x,y,(1.55-rim*.8)*(.8+r()*.4),Math.atan2(y-100,x-100))}
+ dots.sort((p,q)=>((p[3]+5.2)%6.283)-((q[3]+5.2)%6.283));
+ const extra=[];
+ // borde de los cráteres
+ for(const c of C)for(let a=0;a<6.28;a+=2.6/c[2])extra.push([c[0]+Math.cos(a)*(c[2]+.6),c[1]+Math.sin(a)*(c[2]+.6),.85,0]);
+ // aguja: punta, cuerpo, guarda y argolla
+ const A=[60,121],B=[188,51],L=Math.hypot(B[0]-A[0],B[1]-A[1]),ux=(B[0]-A[0])/L,uy=(B[1]-A[1])/L,nx=-uy,ny=ux;
+ const at=(t,o)=>[A[0]+ux*L*t+nx*o,A[1]+uy*L*t+ny*o];
+ for(let t=0;t<=1;t+=2.4/L){let w=t<.2?t/.2*3.4:t<.66?4.6:t<.7?2:.0;
+  if(t>.2&&t<.66){extra.push([...at(t,w),1.1,0],[...at(t,-w),1.1,0]);if(t<.42&&r()<.55)extra.push([...at(t,(r()-.5)*w*1.4),.8,0])}
+  else{const[x,y]=at(t,0);extra.push([x,y,t<.2?.75+w*.15:.75,0]);if(w>1.5&&t<.2){extra.push([...at(t,w*.8),.75,0],[...at(t,-w*.8),.75,0])}}}
+ for(const t of [.2,.66])for(let o=-4.6;o<=4.6;o+=2.3)extra.push([...at(t,o),1.1,0]);
+ for(let o=-7;o<=7;o+=2.4){const[x,y]=at(.72,o);extra.push([x,y,1,0])}
+ for(let a=0;a<6.28;a+=.7){const[x,y]=at(1.025,0);extra.push([x+Math.cos(a)*3.2,y+Math.sin(a)*3.2,.8,0])}
+ // rombo en contorno de puntos
+ const R=[[168,51],[174,64],[168,77],[162,64]];for(let i=0;i<4;i++){const p=R[i],q=R[(i+1)%4];for(let t=0;t<1;t+=.2)extra.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,.9,0])}
+ const star=(x,y,m)=>'M'+x+','+(y-m)+'Q'+x+','+y+' '+(x+m*.8)+','+y+'Q'+x+','+y+' '+x+','+(y+m)+'Q'+x+','+y+' '+(x-m*.8)+','+y+'Q'+x+','+y+' '+x+','+(y-m)+'Z';
+ const S=[[151,93,12],[122,115,8.5],[93,49,5],[161,115,3.2],[80,74,2],[143,140,2.2]];
+ let k=0;svg.innerHTML=dots.concat(extra).map(p=>'<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+p[2].toFixed(2)+'" style="--k:'+(k++)+'"/>').join('')
+  +S.map((q,i)=>'<path class="st" d="'+star(...q)+'" style="--k:'+(k+i*12)+'"/>').join('')}
+
+document.querySelectorAll('.moon').forEach(s=>moon(s,+s.dataset.gap,+s.dataset.seed));
+</script>
+</body>
+</html>
