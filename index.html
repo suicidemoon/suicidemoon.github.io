@@ -6,6 +6,24 @@
 <title>SuicidePokeMoon Handpoke Studio</title>
 <meta name="claude:search" content="Página de un estudio de tatuaje handpoke: portada con fotos de tatuajes en abanico y una luna dibujada con puntos, catálogo filtrable por línea artística, gamas y precios, cómo agendar, políticas y aviso de privacidad. Fondo rosa pálido con títulos serif y acento frambuesa, con modo claro y oscuro. Parecida a un sitio de tatuador o portafolio de estudio.">
 <meta name="theme-color" content="#FFEFF2">
+<meta name="description" content="Estudio de tatuaje handpoke en Iztacalco, CDMX. Ignorant Style hecho 100 % a mano: catálogo, precios por gama, cómo agendar y políticas.">
+<link rel="canonical" href="https://suicidemoon.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="SuicidePokeMoon">
+<meta property="og:url" content="https://suicidemoon.github.io/">
+<meta property="og:title" content="SuicidePokeMoon · Handpoke Tattoo Studio">
+<meta property="og:description" content="Estudio de tatuaje handpoke en Iztacalco, CDMX. Ignorant Style hecho 100 % a mano: catálogo, precios por gama, cómo agendar y políticas.">
+<meta property="og:image" content="https://suicidemoon.github.io/img/og.jpg">
+<meta property="og:image:secure_url" content="https://suicidemoon.github.io/img/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo de SuicidePokeMoon junto a dos tatuajes handpoke del portafolio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SuicidePokeMoon · Handpoke Tattoo Studio">
+<meta name="twitter:description" content="Estudio de tatuaje handpoke en Iztacalco, CDMX. Ignorant Style hecho 100 % a mano: catálogo, precios por gama, cómo agendar y políticas.">
+<meta name="twitter:image" content="https://suicidemoon.github.io/img/og.jpg">
 <script>
 (function(){var r=document.documentElement,t=null;try{t=localStorage.getItem('spm-theme')}catch(e){}
 if(t==='light'||t==='dark')r.classList.add('spm-'+t);else t=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
@@ -159,6 +177,14 @@ p{margin:0 0 12px}
 .say .moon{width:min(520px,90vw);left:auto;right:-140px;top:50%;opacity:.35}
 .say .moon circle,.say .moon .st{fill:var(--on-acc)}
 .say .col{position:relative;z-index:1}
+.wa{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--acc);color:var(--on-acc);box-shadow:0 14px 30px -12px var(--shadow),0 0 0 3px var(--bg);text-decoration:none;transition:scale .15s,opacity .25s,visibility .25s,filter .2s}
+.wa:hover{filter:brightness(1.08)}.wa:active{scale:.92}
+.wa:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.wa svg{width:28px;height:28px}
+body:has(dialog[open]) .wa{opacity:0;visibility:hidden;pointer-events:none}
+.horario{font-size:14px;color:var(--mute)}
+.steps .horario{margin-top:8px}
+footer{padding-bottom:104px!important}
 footer{text-align:center;padding:48px max(5vw,16px);color:var(--mute);font-size:14.5px}
 footer p{margin:4px 0}
 /* foto ampliada */
@@ -363,7 +389,7 @@ dialog.closing::backdrop{animation:fade .22s reverse both}
 <section class="band alt seam" id="proceso"><div class="col">
   <h2>De la idea a la piel</h2>
   <ol class="steps">
-    <li><h3>Escribes</h3><p>Me cuentas la idea por mensaje directo: qué quieres, en qué zona y de qué tamaño aproximado. Si ya viste un flash, basta con decirme cuál.</p></li>
+    <li><h3>Escribes</h3><p>Me cuentas la idea por <a href="https://wa.me/525534947515?text=Hola%2C%20vi%20la%20p%C3%A1gina%20y%20quiero%20cotizar%20un%20tatuaje" target="_blank" rel="noopener">WhatsApp</a> o mensaje directo en <a href="https://www.instagram.com/suicidepokemoon/" target="_blank" rel="noopener">Instagram</a>: qué quieres, en qué zona y de qué tamaño aproximado. Si ya viste un flash, basta con decirme cuál.</p><p class="horario">Respondo mensajes de lunes a sábado, de 10:00 a 22:00. Si escribes fuera de ese horario, te contesto al día siguiente.</p></li>
     <li><h3>Cotizamos</h3><p>Te doy el precio cerrado y la duración estimada de la sesión. Aquí resolvemos dudas sobre dolor, cuidados y colocación.</p></li>
     <li><h3>Apartas la fecha</h3><p>La cita queda confirmada con un anticipo del 30&nbsp;%, que se descuenta del total el día de la sesión.</p></li>
     <li><h3>Nos vemos</h3><p>Sesión en el estudio, con material estéril y desechable. Antes de empezar firmas el consentimiento informado.</p></li>
@@ -379,13 +405,13 @@ dialog.closing::backdrop{animation:fade .22s reverse both}
       <h3>Requisitos</h3>
       <ul><li>Solo se tatúa a personas mayores de 18 años, con identificación oficial vigente. No hay excepciones.</li><li>No se tatúa a personas bajo efectos de alcohol o de alguna otra sustancia.</li><li>Antes de la sesión firmas un consentimiento informado donde declaras alergias, condiciones médicas y medicación en curso.</li></ul>
       <h3>Anticipo y reprogramación</h3>
-      <ul><li>La fecha se aparta con un anticipo del 30&nbsp;% del total cotizado, con tarjeta o transferencia. Se descuenta del pago final. Si prefieres, puedes pagar la sesión completa desde el principio.</li><li>Puedes reprogramar sin costo avisando con al menos 48 horas de anticipación. El anticipo se respeta una sola vez.</li><li>Si cancelas con menos de 48 horas o no te presentas, el anticipo no se devuelve: ese tiempo de agenda ya no se puede revender.</li><li>Si yo necesito reprogramar, te aviso en cuanto lo sepa y el anticipo se conserva íntegro o se devuelve completo, como prefieras. Las devoluciones se hacen por el mismo medio con el que pagaste: si fue con tarjeta, a esa misma tarjeta.</li></ul>
+      <ul><li>La fecha se aparta con un anticipo del 30&nbsp;% del total cotizado, por transferencia. Se descuenta del pago final. Si prefieres, puedes pagar la sesión completa desde el principio.</li><li>Puedes reprogramar sin costo avisando con al menos 48 horas de anticipación. El anticipo se respeta una sola vez.</li><li>Si cancelas con menos de 48 horas o no te presentas, el anticipo no se devuelve: ese tiempo de agenda ya no se puede revender.</li><li>Si yo necesito reprogramar, te aviso en cuanto lo sepa y el anticipo se conserva íntegro o se devuelve completo, como prefieras. Las devoluciones se hacen por el mismo medio con el que pagaste.</li></ul>
     </div>
     <div>
       <h3>Entrega del trabajo y retoques</h3>
       <ul><li>El trabajo se entrega terminado el mismo día, salvo los proyectos de Gama Premium, que se acuerdan por sesiones.</li><li>Te entrego por escrito las indicaciones de cuidado posterior. La Gama Intermedia y la Premium incluyen el kit de cuidado.</li><li>Un retoque dentro de los primeros 3 meses no tiene costo, siempre que se hayan seguido las indicaciones de cuidado.</li><li>No se cubren retoques por exposición al sol, albercas, mar o rascado durante la cicatrización.</li></ul>
       <h3>Formas de pago</h3>
-      <ul><li>Tarjeta de débito o crédito, transferencia electrónica (SPEI) y efectivo.</li><li>El anticipo se paga con tarjeta o transferencia, para que quede comprobante. El efectivo solo se acepta para el resto del pago, el día de la sesión.</li><li>Los pagos con tarjeta los procesa una plataforma de pagos externa: el estudio nunca ve ni guarda el número completo de tu tarjeta.</li></ul>
+      <ul><li>Por ahora: transferencia electrónica (SPEI) y efectivo.</li><li>El anticipo siempre por transferencia, para que quede comprobante; el efectivo solo para el resto del pago, el día de la sesión.</li><li>El pago con tarjeta en línea está en preparación: cuando se active, lo procesará una plataforma de pagos externa y el estudio nunca verá ni guardará el número completo de tu tarjeta.</li></ul>
     </div>
   </div>
 </div></section>
@@ -398,16 +424,16 @@ dialog.closing::backdrop{animation:fade .22s reverse both}
       <h3>Datos que recabo</h3>
       <ul><li><strong>De identificación y contacto:</strong> nombre completo, fecha de nacimiento, teléfono y cuenta de red social desde la que escribes.</li><li><strong>Datos sensibles de salud:</strong> alergias, condiciones médicas relevantes, medicación en curso y embarazo. La ley los considera sensibles y por eso se recaban solo mediante tu consentimiento expreso por escrito en el consentimiento informado.</li><li><strong>Gráficos:</strong> fotografías del tatuaje terminado y de su cicatrización.</li></ul>
       <h3>Para qué los uso</h3>
-      <ul><li>Valorar si el procedimiento es seguro para ti y adaptar la sesión a tu caso.</li><li>Agendar, confirmar y dar seguimiento a tu cita y a la cicatrización.</li><li>Emitir el comprobante del anticipo y del pago final.</li><li>Procesar tu pago si eliges tarjeta. Los datos de la tarjeta los recibe directamente la plataforma de pagos; el estudio solo ve la confirmación del cobro y los últimos cuatro dígitos.</li><li>Difundir el trabajo en redes sociales, <strong>únicamente si lo autorizas por separado</strong>. Puedes negarte y agendar igual.</li></ul>
+      <ul><li>Valorar si el procedimiento es seguro para ti y adaptar la sesión a tu caso.</li><li>Agendar, confirmar y dar seguimiento a tu cita y a la cicatrización.</li><li>Emitir el comprobante del anticipo y del pago final.</li><li>Cuando el pago con tarjeta esté activo, procesar tu pago: los datos de la tarjeta los recibirá directamente la plataforma de pagos y el estudio solo verá la confirmación del cobro y los últimos cuatro dígitos.</li><li>Difundir el trabajo en redes sociales, <strong>únicamente si lo autorizas por separado</strong>. Puedes negarte y agendar igual.</li></ul>
       <h3>Con quién los comparto</h3>
-      <ul><li>No vendo, cedo ni transfiero tus datos a terceros.</li><li>Si pagas con tarjeta, la plataforma de pagos recibe los datos necesarios para procesar el cobro (tarjeta, monto y referencia de la cita), bajo sus propias medidas de seguridad.</li><li>La única otra excepción sería un requerimiento de una autoridad competente.</li></ul>
+      <ul><li>No vendo, cedo ni transfiero tus datos a terceros.</li><li>Cuando el pago con tarjeta esté activo, la plataforma de pagos recibirá solo los datos necesarios para procesar el cobro (tarjeta, monto y referencia de la cita), bajo sus propias medidas de seguridad.</li><li>La única otra excepción sería un requerimiento de una autoridad competente.</li></ul>
     </div>
     <div>
       <h3>Cuánto los conservo y cómo los protejo</h3>
-      <ul><li>Los consentimientos informados se conservan 5 años por si surge cualquier aclaración sobre el procedimiento. Los datos de contacto, mientras exista relación.</li><li>Se resguardan en almacenamiento cifrado con acceso restringido únicamente a la responsable del estudio.</li></ul>
+      <ul><li>Los consentimientos informados se conservan 5 años por si surge cualquier aclaración sobre el procedimiento. Los datos de contacto, mientras exista relación.</li><li>Se guardan en una cuenta en la nube protegida con verificación en dos pasos, con acceso exclusivo de la responsable del estudio.</li></ul>
       <h3>Tus derechos ARCO</h3>
-      <ul><li>Puedes pedirme en cualquier momento <strong>acceder</strong> a tus datos, <strong>rectificarlos</strong> si son inexactos, <strong>cancelarlos</strong> cuando ya no sean necesarios u <strong>oponerte</strong> a un uso concreto, como la publicación de fotografías.</li><li>Para ejercerlos escríbeme por mensaje directo o al correo del estudio. Respondo en un plazo máximo de 20 días hábiles.</li><li>Puedes revocar tu consentimiento en cualquier momento, sin que eso afecte los servicios ya prestados.</li></ul>
-      <p class="aside">Cualquier cambio a este aviso se publica en esta misma página, con la fecha de la última actualización.</p>
+      <ul><li>Puedes pedirme en cualquier momento <strong>acceder</strong> a tus datos, <strong>rectificarlos</strong> si son inexactos, <strong>cancelarlos</strong> cuando ya no sean necesarios u <strong>oponerte</strong> a un uso concreto, como la publicación de fotografías.</li><li>Para ejercerlos escríbeme por mensaje directo o al correo <a href="mailto:fl0wrm0on17@gmail.com">fl0wrm0on17@gmail.com</a>. Respondo en un plazo máximo de 20 días hábiles.</li><li>Puedes revocar tu consentimiento en cualquier momento, sin que eso afecte los servicios ya prestados.</li></ul>
+      <p class="aside">Cualquier cambio a este aviso se publica en esta misma página. Última actualización: 11 de diciembre de 2026.</p>
     </div>
   </div>
 </div></section>
@@ -425,9 +451,13 @@ dialog.closing::backdrop{animation:fade .22s reverse both}
 <footer>
   <a class="logo-full" href="#main" translate="no" aria-label="SuicidePokeMoon, volver arriba"></a>
   <p>Iztacalco, Ciudad de México · Cita previa</p>
-  <p>Instagram y TikTok: <a href="https://www.instagram.com/suicidepokemoon/">@suicidepokemoon</a></p>
+  <p>Instagram: <a href="https://www.instagram.com/suicidepokemoon/" target="_blank" rel="noopener">@suicidepokemoon</a> · TikTok: <a href="https://www.tiktok.com/@suicidepokemoon" target="_blank" rel="noopener">@suicidepokemoon</a></p>
+  <p>WhatsApp: <a href="https://wa.me/525534947515?text=Hola%2C%20vi%20la%20p%C3%A1gina%20y%20quiero%20cotizar%20un%20tatuaje" target="_blank" rel="noopener">escríbeme para cotizar</a> · Correo: <a href="mailto:fl0wrm0on17@gmail.com">fl0wrm0on17@gmail.com</a></p>
+  <p class="horario">Respondo mensajes de lunes a sábado, de 10:00 a 22:00. Si escribes fuera de ese horario, te contesto al día siguiente.</p>
   <p style="font-size:13px;margin-top:14px">Estudio unipersonal a cargo de Erika Monserrat Cárdenas Luna. <a href="#politicas">Políticas de citas y entrega</a> · <a href="#privacidad">Aviso de privacidad</a></p>
 </footer>
+
+<a class="wa" href="https://wa.me/525534947515?text=Hola%2C%20vi%20la%20p%C3%A1gina%20y%20quiero%20cotizar%20un%20tatuaje" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" title="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.5-4.3A8.5 8.5 0 1 1 20.5 11.6z"/><path d="M9 8.6c0 3.4 2.9 6.4 6.3 6.4l.9-1.7-2-1-1 .8a4 4 0 0 1-2.4-2.4l.8-1-1-2z" fill="currentColor" stroke-width="1"/></svg></a>
 
 <dialog id="bk" aria-labelledby="bk-t">
 <form class="bk" id="bkf" novalidate>
@@ -504,8 +534,8 @@ dialog.closing::backdrop{animation:fade .22s reverse both}
     <svg id="bk-ok" viewBox="0 0 100 100" aria-hidden="true"></svg>
     <h3 id="bk-ok-t">¡Tu fecha quedó apartada!</h3>
     <div class="sum" id="bk-sum3"></div>
-    <p class="note">Esto fue una simulación: no se hizo ningún cargo ni se guardó tu cita. Para agendar de verdad, escríbeme por Instagram.</p>
-    <div class="bk-nav"><a class="btn solid" href="https://www.instagram.com/suicidepokemoon/" target="_blank" rel="noopener">Escribir por Instagram</a><button class="bk-back" type="button" id="bk-end">Cerrar</button></div>
+    <p class="note">Esto fue una simulación: no se hizo ningún cargo ni se guardó tu cita. Para agendar de verdad, escríbeme por WhatsApp o Instagram.</p>
+    <div class="bk-nav"><a class="btn solid" href="https://wa.me/525534947515?text=Hola%2C%20vi%20la%20p%C3%A1gina%20y%20quiero%20cotizar%20un%20tatuaje" target="_blank" rel="noopener">Escribir por WhatsApp</a><a class="btn" href="https://www.instagram.com/suicidepokemoon/" target="_blank" rel="noopener">Escribir por Instagram</a><button class="bk-back" type="button" id="bk-end">Cerrar</button></div>
   </section>
 </form>
 </dialog>
