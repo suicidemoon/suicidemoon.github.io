@@ -204,10 +204,29 @@ dialog#bk{width:min(620px,calc(100vw - 24px));height:auto;max-height:min(760px,c
 .choice span{display:block;font-size:13.5px;color:var(--mute);margin-top:2px;font-variant-numeric:tabular-nums}
 .choice.t{text-align:center;padding:11px 6px;font-weight:700;font-variant-numeric:tabular-nums}
 .bk .field{display:block;margin-bottom:18px}
-.bk input[type=date],.bk input[type=text]{display:block;width:100%;margin-top:8px;min-height:46px;padding:0 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:16px Karla,sans-serif}
-.bk input[type=date]:focus,.bk input[type=text]:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
+.bk input[type=text]{display:block;width:100%;margin-top:8px;min-height:46px;padding:0 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:16px Karla,sans-serif}
+.bk input[type=text]:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
 .bk .check{display:flex;gap:10px;align-items:start;font-size:14.5px;margin:10px 0;cursor:pointer}
 .bk .check input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--acc);flex:none}
+.cal{margin-top:8px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:12px 12px 8px}
+.cal-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 4px}
+.cal-t{font:400 22px/1.1 "Abril Fatface",serif}
+.cal-nav{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 18px Karla,sans-serif;cursor:pointer;transition:border-color .2s,scale .15s}
+.cal-nav:hover:not(:disabled){border-color:var(--acc)}.cal-nav:active:not(:disabled){scale:.9}
+.cal-nav:disabled{opacity:.3;cursor:default}
+.cal-w,.cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.cal-w{padding:8px 0 4px;margin-bottom:4px;background:radial-gradient(circle,var(--line) 1.4px,transparent 1.9px) 0 100%/7px 4px repeat-x}
+.cal-w span{font-size:12.5px;font-weight:700;color:var(--mute);padding-bottom:6px}
+.cal-g{row-gap:2px}
+.cal-d{justify-self:center;width:40px;height:40px;border-radius:50%;border:2px solid transparent;background:transparent;color:var(--ink);font:600 15px Karla,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;transition:background-color .2s,color .2s,scale .15s}
+.cal-d:hover:not(:disabled):not([aria-pressed=true]){background:var(--bg2);border-color:var(--dot)}
+.cal-d:active:not(:disabled){scale:.88}
+.cal-d:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.cal-d.today{border:2px dotted var(--acc)}
+.cal-d[aria-pressed=true]{background:var(--acc);color:var(--on-acc);border-color:var(--acc);animation:poke .35s cubic-bezier(.3,1.6,.5,1)}
+.cal-d:disabled{color:var(--mute);opacity:.38;cursor:default}
+.cal-d.sun:disabled{text-decoration:line-through dotted 1.5px}
+.cal .hint{margin:6px 2px 2px}
 .sum{border:1.5px dashed var(--line);border-radius:8px;padding:14px 16px;margin:0 0 16px;font-size:15px}
 .sum div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
 .sum div span{color:var(--mute)}
@@ -424,7 +443,13 @@ dialog.closing::backdrop{animation:fade .22s reverse both}
       </div>
     </fieldset>
     <label class="field"><span class="lab">Tu idea o el flash que te gustó <small style="font-weight:400;color:var(--mute)">(opcional)</small></span><input type="text" name="idea" autocomplete="off" placeholder="Ej. el gato diablito, 5&nbsp;cm en el antebrazo…"></label>
-    <label class="field"><span class="lab">Fecha</span><input type="date" name="fecha"></label>
+    <div class="field"><span class="lab" id="cal-l">Fecha</span><input type="hidden" name="fecha">
+      <div class="cal" role="group" aria-labelledby="cal-l">
+        <div class="cal-h"><button type="button" class="cal-nav" data-m="-1" aria-label="Mes anterior">‹</button><b class="cal-t" aria-live="polite"></b><button type="button" class="cal-nav" data-m="1" aria-label="Mes siguiente">›</button></div>
+        <div class="cal-w" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+        <div class="cal-g"></div>
+        <p class="hint">Agenda abierta para los próximos tres meses. Los domingos el estudio descansa.</p>
+      </div></div>
     <fieldset><legend>Horario</legend>
       <div class="choices c4">
         <label class="choice t"><input type="radio" name="hora" value="11:00">11:00</label>
@@ -625,8 +650,25 @@ function refresh(){const c=calc();document.getElementById('bk-ap').textContent=m
  sum(document.getElementById('bk-sum'));sum(document.getElementById('bk-sum2'));document.getElementById('bk-pay').textContent='Pagar '+money(c.hoy);
  const t=val('metodo')==='spei';document.getElementById('bk-tarjeta').hidden=t;document.getElementById('bk-spei').hidden=!t;
  if(t)document.getElementById('bk-pay').textContent='Ya transferí '+money(c.hoy)}
+// Calendario propio (sustituye al del navegador).
+const cal=f.querySelector('.cal'),calG=cal.querySelector('.cal-g'),calT=cal.querySelector('.cal-t'),[calP,calN]=cal.querySelectorAll('.cal-nav');
+let view,minD,maxD;
+const ym=d=>d.getFullYear()*12+d.getMonth(),ok=d=>d>=minD&&d<=maxD&&d.getDay()!==0;
+function renderCal(focusKey){const y=view.getFullYear(),m=view.getMonth(),off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),sel=f.elements.fecha.value,today=iso(new Date());
+ let h='<span></span>'.repeat(off);
+ for(let d=1;d<=n;d++){const dt=new Date(y,m,d),k=iso(dt),sun=dt.getDay()===0;
+  h+='<button type="button" tabindex="-1" class="cal-d'+(k===today?' today':'')+(sun?' sun':'')+'" data-d="'+k+'"'+(ok(dt)?'':' disabled')+' aria-pressed="'+(k===sel)+'" aria-label="'+dt.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})+(sun?', cerrado':'')+(k===today?', hoy':'')+'">'+d+'</button>'}
+ calG.innerHTML=h;const t=new Date(y,m,1).toLocaleDateString('es-MX',{month:'long',year:'numeric'});calT.textContent=t[0].toUpperCase()+t.slice(1);
+ calP.disabled=ym(view)<=ym(minD);calN.disabled=ym(view)>=ym(maxD);
+ const tg=(focusKey&&calG.querySelector('[data-d="'+focusKey+'"]:not(:disabled)'))||calG.querySelector('[aria-pressed=true]:not(:disabled)')||calG.querySelector('.cal-d:not(:disabled)');
+ if(tg){tg.tabIndex=0;if(focusKey)tg.focus()}}
+cal.addEventListener('click',e=>{const nv=e.target.closest('.cal-nav');if(nv&&!nv.disabled){view=new Date(view.getFullYear(),view.getMonth()+ +nv.dataset.m,1);renderCal();return}
+ const b=e.target.closest('.cal-d');if(!b||b.disabled)return;f.elements.fecha.value=b.dataset.d;renderCal(b.dataset.d);refresh();err(1,'')});
+calG.addEventListener('keydown',e=>{const b=e.target.closest('.cal-d');const st={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(!b||!st)return;e.preventDefault();
+ const[y,m,d]=b.dataset.d.split('-').map(Number);let dt=new Date(y,m-1,d);for(let i=0;i<60;i++){dt=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+st);if(dt<minD||dt>maxD)return;if(ok(dt))break}
+ if(ym(dt)!==ym(view))view=new Date(dt.getFullYear(),dt.getMonth(),1);renderCal(iso(dt))});
 function err(n,msg){const e=steps[n-1].querySelector('.err');if(e)e.textContent=msg||''}
-function check(n){if(n===1){if(!val('gama'))return 'Elige una gama.';if(!f.elements.fecha.value)return 'Elige una fecha.';if(f.elements.fecha.value<f.elements.fecha.min)return 'Elige una fecha a partir de mañana.';
+function check(n){if(n===1){if(!val('gama'))return 'Elige una gama.';if(!f.elements.fecha.value)return 'Elige una fecha.';
   const d=new Date(f.elements.fecha.value+'T12:00');if(d.getDay()===0)return 'Los domingos el estudio descansa: elige otro día.';if(!val('hora'))return 'Elige un horario.'}
  if(n===2){if(!f.elements.edad.checked)return 'Solo se tatúa a mayores de 18 años.';if(!f.elements.pol.checked)return 'Confirma que leíste las políticas.'}return ''}
 function go(n){if(n>step){const m=check(step);err(step,m);if(m){const first=steps[step-1].querySelector('input:not([type=hidden])');return}}
@@ -634,7 +676,7 @@ function go(n){if(n>step){const m=check(step);err(step,m);if(m){const first=step
  dots.forEach((d,i)=>d.classList.toggle('on',i===Math.min(n,3)-1));f.closest('dialog').scrollTop=0;
  const s=steps[n-1];s.style.animation='none';s.offsetWidth;s.style.animation='';
  const h=s.querySelector('legend,h3');if(h&&n>1){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}
-function openBk(g){f.reset();const t=new Date();t.setDate(t.getDate()+1);f.elements.fecha.min=iso(t);
+function openBk(g){f.reset();f.elements.fecha.value='';const t=new Date();minD=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1);maxD=new Date(minD.getFullYear(),minD.getMonth(),minD.getDate()+90);view=new Date(minD.getFullYear(),minD.getMonth(),1);renderCal();
  if(g&&G[g])f.querySelector('[name=gama][value='+g+']').checked=true;steps.forEach(s=>{const e=s.querySelector('.err');if(e)e.textContent=''});
  const pay=document.getElementById('bk-pay');pay.classList.remove('loading');step=1;go(1);try{bk.showModal()}catch(e){bk.setAttribute('open','')}}
 function closeBk(){if(!bk.open||closingBk)return;if(quiet){bk.close();return}bk.classList.add('closing');closingBk=setTimeout(()=>{bk.classList.remove('closing');bk.close();closingBk=0},220)}
