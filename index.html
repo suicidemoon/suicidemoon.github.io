@@ -172,6 +172,81 @@ dialog::backdrop{background:rgba(30,8,16,.93)}
 .lb button:hover{background:rgba(255,239,242,.12)}
 .lb button:active{scale:.9}
 .lb .x{position:fixed;top:14px;right:14px}
+/* agendar cita (demo de pago) */
+.nav-book{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--acc);color:var(--on-acc);font:700 14px Karla,sans-serif;cursor:pointer;transition:scale .15s,filter .2s}
+.nav-book:hover{filter:brightness(1.08)}.nav-book:active{scale:.94}
+.price .book{grid-column:1/-1;justify-self:start;margin-top:10px;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--acc);background:transparent;color:var(--acc);font:700 14px Karla,sans-serif;cursor:pointer;transition:background-color .25s,color .25s,scale .15s}
+.price .book:hover{background:var(--acc);color:var(--on-acc)}.price .book:active{scale:.95}
+.book-cta{margin:8px 0 0 62px}
+dialog#bk{width:min(620px,calc(100vw - 24px));height:auto;max-height:min(760px,calc(100dvh - 24px));margin:auto;border-radius:10px;background:var(--bg);color:var(--ink);box-shadow:0 40px 80px -30px rgba(0,0,0,.6);overflow:auto}
+.bk{padding:26px 28px 28px}
+.bk-h{display:flex;justify-content:space-between;align-items:start;gap:16px}
+.bk-h h2{font-size:clamp(30px,5vw,40px);margin:6px 0 0}
+.demo{display:inline-block;font:700 12.5px Karla,sans-serif;color:var(--acc);border:1.5px dashed var(--acc);border-radius:999px;padding:3px 10px}
+.bk-x{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;cursor:pointer}
+.bk-x:hover{border-color:var(--acc)}
+.bk-steps{display:flex;gap:6px;list-style:none;padding:0;margin:20px 0 22px;font-size:13.5px;color:var(--mute)}
+.bk-steps li{flex:1;padding-top:10px;background:radial-gradient(circle,var(--line) 2px,transparent 2.6px) 0 0/9px 6px repeat-x;transition:color .3s}
+.bk-steps li.on{color:var(--ink);font-weight:700;background-image:radial-gradient(circle,var(--acc) 2px,transparent 2.6px)}
+.bk fieldset{border:0;padding:0;margin:0 0 18px}
+.bk legend,.bk .lab{font-weight:700;font-size:15px;margin-bottom:8px;padding:0}
+.bk .hint{font-size:13.5px;color:var(--mute);margin:6px 0 0}
+.choices{display:grid;gap:8px}
+.choices.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.choices.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.choices.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.choice{position:relative;display:block;border:1.5px solid var(--line);border-radius:8px;background:var(--card);padding:12px 12px 11px;cursor:pointer;transition:border-color .2s,background-color .2s,scale .15s}
+.choice:hover{border-color:var(--dot)}.choice:active{scale:.98}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice:has(input:checked){border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.choice:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+.choice b{display:block;font-size:15px}
+.choice span{display:block;font-size:13.5px;color:var(--mute);margin-top:2px;font-variant-numeric:tabular-nums}
+.choice.t{text-align:center;padding:11px 6px;font-weight:700;font-variant-numeric:tabular-nums}
+.bk .field{display:block;margin-bottom:18px}
+.bk input[type=date],.bk input[type=text]{display:block;width:100%;margin-top:8px;min-height:46px;padding:0 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:16px Karla,sans-serif}
+.bk input[type=date]:focus,.bk input[type=text]:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
+.bk .check{display:flex;gap:10px;align-items:start;font-size:14.5px;margin:10px 0;cursor:pointer}
+.bk .check input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--acc);flex:none}
+.sum{border:1.5px dashed var(--line);border-radius:8px;padding:14px 16px;margin:0 0 16px;font-size:15px}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.sum div span{color:var(--mute)}
+.sum b{font-variant-numeric:tabular-nums;text-align:right}
+.sum .tot{border-top:1.5px dotted var(--line);margin-top:6px;padding-top:9px;font-size:17px}
+.sum .tot b{color:var(--acc);font-family:"Abril Fatface",serif;font-weight:400;font-size:22px}
+.err{color:var(--acc);font-weight:700;font-size:14px;min-height:1.2em;margin:0 0 10px}
+.bk-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px}
+.bk-back{background:none;border:0;color:var(--mute);font:600 15px Karla,sans-serif;cursor:pointer;padding:12px 4px;text-decoration:underline dotted 2px;text-underline-offset:5px}
+.bk-back:hover{color:var(--ink)}
+.pay-card{position:relative;aspect-ratio:1.586;max-width:340px;margin:0 auto 18px;border-radius:14px;padding:20px 22px;color:#FFEFF2;background:radial-gradient(circle at 85% 15%,rgba(255,143,171,.55),transparent 55%),linear-gradient(135deg,#7d0f30,#2b0d17);box-shadow:0 24px 40px -22px rgba(110,20,50,.7);font-variant-numeric:tabular-nums;overflow:hidden}
+.pay-card::after{content:"";position:absolute;right:-56px;bottom:-84px;width:190px;height:190px;background:url(img/logo-luna.png) center/contain no-repeat;opacity:.16}
+.pay-card .chip{width:42px;height:30px;border-radius:6px;background:linear-gradient(135deg,#f3d6a6,#c9a36b);margin-bottom:22px}
+.pay-card .num{font:600 21px/1 Karla,monospace;letter-spacing:.08em}
+.pay-card .meta{position:relative;z-index:1;display:flex;justify-content:space-between;margin-top:18px;font-size:13px;opacity:.9}
+.pay-card .tag2{position:absolute;top:16px;right:18px;font:700 12px Karla;border:1px dashed rgba(255,239,242,.6);border-radius:999px;padding:2px 9px}
+.cf{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
+.cf label{font-size:13px;color:var(--mute)}
+.bk input[readonly]{background:var(--bg2);color:var(--mute);cursor:not-allowed}
+.spei{border:1.5px dashed var(--line);border-radius:8px;padding:14px 16px;font-size:14.5px;color:var(--mute)}
+.spei b{color:var(--ink)}
+.btn.loading{pointer-events:none}
+.btn.loading::after{content:"";width:22px;height:6px;margin-left:6px;background:radial-gradient(circle,currentColor 2.2px,transparent 2.8px) 0 50%/8px 6px repeat-x;animation:dotsLoad .9s steps(4) infinite}
+@keyframes dotsLoad{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -10% 0 0)}}
+.done{text-align:center}
+.done svg{width:120px;height:120px;margin:4px auto 10px;display:block}
+.done svg circle{fill:var(--acc)}
+.done h3{font-family:"Abril Fatface",serif;font-weight:400;font-size:32px;margin-bottom:8px}
+.done .sum{text-align:left}
+.done .note{font-size:14px;color:var(--mute);margin:0 0 18px}
+.done .bk-nav{justify-content:center;flex-wrap:wrap}
+.bk-step{animation:stepIn .4s cubic-bezier(.2,.7,.2,1) both}
+.bk-step.back{animation-name:stepBack}
+@keyframes stepIn{from{opacity:0;transform:translateX(26px)}}
+@keyframes stepBack{from{opacity:0;transform:translateX(-26px)}}
+.done.in svg circle{transform-box:fill-box;transform-origin:center;animation:poke .4s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:calc(var(--k)*18ms)}
+dialog[open] .bk{animation:lbIn .35s cubic-bezier(.2,.7,.2,1) both}
+dialog.closing .bk{animation:lbOut .22s ease-in both}
+@media(max-width:560px){dialog#bk{width:100vw;max-width:100vw;max-height:94dvh;margin:auto 0 0;border-radius:16px 16px 0 0}.bk{padding:20px 18px 24px}.choices.c3{grid-template-columns:1fr}.choices.c4{grid-template-columns:repeat(2,minmax(0,1fr))}.cf{grid-template-columns:1fr 1fr}.cf label:first-child{grid-column:1/-1}.book-cta{margin-left:0}}
 /* movimiento */
 @keyframes rise{from{opacity:0;transform:translateY(30px)}}
 @keyframes deal{from{opacity:0;translate:0 160px;rotate:0deg}}
@@ -208,10 +283,11 @@ dialog.closing::backdrop{animation:fade .22s reverse both}
     <a href="#galeria">Trabajos</a>
     <a class="opt" href="#lineas">Líneas</a>
     <a href="#precios">Precios</a>
-    <a href="#proceso">Cómo agendar</a>
+    <a class="opt" href="#proceso">Cómo agendar</a>
     <a class="opt" href="#politicas">Políticas</a>
     <a class="opt" href="#privacidad">Privacidad</a>
   </div>
+  <button class="nav-book" type="button" data-book>Agendar</button>
   <button class="theme" id="theme" type="button" aria-label="Cambiar a modo oscuro">
     <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
     <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
@@ -225,7 +301,7 @@ dialog.closing::backdrop{animation:fade .22s reverse both}
     <h1 translate="no"><span>Suicide</span><span>PokeMoon</span></h1>
     <p class="tag" translate="no">Ignorant Style, Handpoke Soul</p>
     <p class="lead">Arte crudo, hecho a mano, para gente real. Tatuaje 100&nbsp;% manual, sin máquina eléctrica, en un espacio íntimo y sin prejuicios.</p>
-    <div class="cta"><a class="btn solid mag" href="#galeria">Ver catálogo</a><a class="btn mag" href="#proceso">Cómo agendar</a></div>
+    <div class="cta"><button class="btn solid mag" type="button" data-book>Agendar cita</button><a class="btn mag" href="#galeria">Ver catálogo</a></div>
   </div>
   <div class="stage">
     <svg class="moon anim" id="moon" viewBox="0 0 200 200" aria-hidden="true"></svg>
@@ -259,9 +335,9 @@ dialog.closing::backdrop{animation:fade .22s reverse both}
 
 <section class="band seam" id="precios"><div class="col">
   <h2>Gamas y precios</h2>
-  <div class="price"><h3>Gama Básica</h3><span class="leader"></span><b>desde $500</b><p>Hasta 3&nbsp;cm · flash o doodle simple · sesión de 30 a 45&nbsp;minutos. Es la puerta de entrada si es tu primer tatuaje.</p></div>
-  <div class="price"><h3>Gama Intermedia</h3><span class="leader"></span><b>$800 – $1,200</b><p>De 3 a 10&nbsp;cm · diseño personalizado o flash complejo · sesión de 1 a 2&nbsp;horas. Incluye kit de cuidado posterior.</p></div>
-  <div class="price"><h3>Gama Premium</h3><span class="leader"></span><b>desde $1,500</b><p>Brazos y piernas · diseño 100&nbsp;% exclusivo · varias sesiones · seguimiento personalizado. Se cotiza por proyecto.</p></div>
+  <div class="price"><h3>Gama Básica</h3><span class="leader"></span><b>desde $500</b><p>Hasta 3&nbsp;cm · flash o doodle simple · sesión de 30 a 45&nbsp;minutos. Es la puerta de entrada si es tu primer tatuaje.</p><button class="book" type="button" data-book="basica">Agendar esta gama</button></div>
+  <div class="price"><h3>Gama Intermedia</h3><span class="leader"></span><b>$800 – $1,200</b><p>De 3 a 10&nbsp;cm · diseño personalizado o flash complejo · sesión de 1 a 2&nbsp;horas. Incluye kit de cuidado posterior.</p><button class="book" type="button" data-book="intermedia">Agendar esta gama</button></div>
+  <div class="price"><h3>Gama Premium</h3><span class="leader"></span><b>desde $1,500</b><p>Brazos y piernas · diseño 100&nbsp;% exclusivo · varias sesiones · seguimiento personalizado. Se cotiza por proyecto.</p><button class="book" type="button" data-book="premium">Agendar esta gama</button></div>
   <p class="aside">Los precios dependen del tamaño, la zona del cuerpo y el detalle del diseño. La cotización exacta se da por mensaje antes de agendar, nunca el día de la cita.</p>
 </div></section>
 
@@ -274,6 +350,7 @@ dialog.closing::backdrop{animation:fade .22s reverse both}
     <li><h3>Nos vemos</h3><p>Sesión en el estudio, con material estéril y desechable. Antes de empezar firmas el consentimiento informado.</p></li>
     <li><h3>Cuidamos la cicatrización</h3><p>Te vas con las indicaciones por escrito y te escribo a los días siguientes para ver cómo va.</p></li>
   </ol>
+  <p class="book-cta"><button class="btn solid" type="button" data-book>Agendar mi cita</button></p>
 </div></section>
 
 <section class="band seam pol" id="politicas"><div class="wide" style="max-width:1000px">
@@ -332,6 +409,81 @@ dialog.closing::backdrop{animation:fade .22s reverse both}
   <p>Instagram y TikTok: <a href="https://www.instagram.com/suicidepokemoon/">@suicidepokemoon</a></p>
   <p style="font-size:13px;margin-top:14px">Estudio unipersonal a cargo de Erika Monserrat Cárdenas Luna. <a href="#politicas">Políticas de citas y entrega</a> · <a href="#privacidad">Aviso de privacidad</a></p>
 </footer>
+
+<dialog id="bk" aria-labelledby="bk-t">
+<form class="bk" id="bkf" novalidate>
+  <div class="bk-h"><div><span class="demo">Demo · no se cobra nada</span><h2 id="bk-t">Agenda tu cita</h2></div><button type="button" class="bk-x" id="bkx" aria-label="Cerrar"><span aria-hidden="true">✕</span></button></div>
+  <ol class="bk-steps" aria-hidden="true"><li>Tu cita</li><li>Apartado</li><li>Pago</li></ol>
+
+  <section class="bk-step" data-s="1">
+    <fieldset><legend>¿Qué gama buscas?</legend>
+      <div class="choices c3">
+        <label class="choice"><input type="radio" name="gama" value="basica"><b>Básica</b><span>desde $500</span></label>
+        <label class="choice"><input type="radio" name="gama" value="intermedia"><b>Intermedia</b><span>desde $800</span></label>
+        <label class="choice"><input type="radio" name="gama" value="premium"><b>Premium</b><span>desde $1,500</span></label>
+      </div>
+    </fieldset>
+    <label class="field"><span class="lab">Tu idea o el flash que te gustó <small style="font-weight:400;color:var(--mute)">(opcional)</small></span><input type="text" name="idea" autocomplete="off" placeholder="Ej. el gato diablito, 5&nbsp;cm en el antebrazo…"></label>
+    <label class="field"><span class="lab">Fecha</span><input type="date" name="fecha"></label>
+    <fieldset><legend>Horario</legend>
+      <div class="choices c4">
+        <label class="choice t"><input type="radio" name="hora" value="11:00">11:00</label>
+        <label class="choice t"><input type="radio" name="hora" value="13:00">13:00</label>
+        <label class="choice t"><input type="radio" name="hora" value="16:00">16:00</label>
+        <label class="choice t"><input type="radio" name="hora" value="18:00">18:00</label>
+      </div>
+    </fieldset>
+    <p class="err" aria-live="polite"></p>
+    <div class="bk-nav"><span></span><button class="btn solid" type="button" data-go="2">Continuar</button></div>
+  </section>
+
+  <section class="bk-step" data-s="2" hidden>
+    <fieldset><legend>¿Cuánto quieres pagar hoy?</legend>
+      <div class="choices c2">
+        <label class="choice"><input type="radio" name="tipo" value="apartado" checked><b>Apartar con 30&nbsp;%</b><span id="bk-ap"></span></label>
+        <label class="choice"><input type="radio" name="tipo" value="completo"><b>Pagar completo</b><span id="bk-co"></span></label>
+      </div>
+      <p class="hint">El apartado se descuenta del total el día de la sesión. El precio final se confirma por mensaje antes de la cita.</p>
+    </fieldset>
+    <div class="sum" id="bk-sum"></div>
+    <label class="check"><input type="checkbox" name="edad"><span>Soy mayor de 18 años y llevaré identificación oficial.</span></label>
+    <label class="check"><input type="checkbox" name="pol"><span>Leí las <a href="#politicas" data-close>políticas de citas y anticipos</a>.</span></label>
+    <p class="err" aria-live="polite"></p>
+    <div class="bk-nav"><button class="bk-back" type="button" data-go="1">Atrás</button><button class="btn solid" type="button" data-go="3">Continuar al pago</button></div>
+  </section>
+
+  <section class="bk-step" data-s="3" hidden>
+    <fieldset><legend>Método de pago</legend>
+      <div class="choices c2">
+        <label class="choice"><input type="radio" name="metodo" value="tarjeta" checked><b>Tarjeta</b><span>Débito o crédito</span></label>
+        <label class="choice"><input type="radio" name="metodo" value="spei"><b>Transferencia</b><span>SPEI</span></label>
+      </div>
+    </fieldset>
+    <div id="bk-tarjeta">
+      <div class="pay-card" aria-hidden="true"><span class="tag2">PRUEBA</span><div class="chip"></div><div class="num">4242 4242 4242 4242</div><div class="meta"><span>CLIENTE DE PRUEBA</span><span>12/30</span></div></div>
+      <div class="cf">
+        <label>Número de tarjeta<input type="text" value="4242 4242 4242 4242" readonly tabindex="-1"></label>
+        <label>Vence<input type="text" value="12/30" readonly tabindex="-1"></label>
+        <label>CVC<input type="text" value="•••" readonly tabindex="-1"></label>
+      </div>
+      <p class="hint">Es una tarjeta de prueba y no se puede cambiar: en esta demo no se escribe ninguna tarjeta real y nada sale de tu navegador.</p>
+    </div>
+    <div id="bk-spei" hidden>
+      <div class="spei">En la versión real aquí aparecerían la CLABE del estudio y tu número de referencia. <b>En esta demo no hay datos bancarios</b>: no transfieras nada.</div>
+    </div>
+    <div class="sum" id="bk-sum2" style="margin-top:16px"></div>
+    <div class="bk-nav"><button class="bk-back" type="button" data-go="2">Atrás</button><button class="btn solid" type="button" id="bk-pay">Pagar</button></div>
+  </section>
+
+  <section class="bk-step done" data-s="4" hidden>
+    <svg id="bk-ok" viewBox="0 0 100 100" aria-hidden="true"></svg>
+    <h3 id="bk-ok-t">¡Tu fecha quedó apartada!</h3>
+    <div class="sum" id="bk-sum3"></div>
+    <p class="note">Esto fue una simulación: no se hizo ningún cargo ni se guardó tu cita. Para agendar de verdad, escríbeme por Instagram.</p>
+    <div class="bk-nav"><a class="btn solid" href="https://www.instagram.com/suicidepokemoon/" target="_blank" rel="noopener">Escribir por Instagram</a><button class="bk-back" type="button" id="bk-end">Cerrar</button></div>
+  </section>
+</form>
+</dialog>
 
 <dialog id="lb" aria-label="Foto ampliada"><div class="lb">
   <button class="x" id="lbx" aria-label="Cerrar"><span aria-hidden="true">✕</span></button>
@@ -455,6 +607,51 @@ lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1,-1);if(e.key
 if(!quiet&&matchMedia('(pointer: fine)').matches){document.querySelectorAll('.mag').forEach(b=>{
  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=((e.clientX-r.left-r.width/2)*.22).toFixed(1)+'px '+((e.clientY-r.top-r.height/2)*.3).toFixed(1)+'px'});
  b.addEventListener('pointerleave',()=>{b.style.translate='0 0'})})}
+
+// Agendar cita: flujo de pago de demostración. No envía ni guarda nada.
+{
+const bk=document.getElementById('bk'),f=document.getElementById('bkf');
+const G={basica:['Gama Básica',500],intermedia:['Gama Intermedia',800],premium:['Gama Premium',1500]};
+const money=n=>'$'+n.toLocaleString('es-MX');
+const steps=[...f.querySelectorAll('.bk-step')],dots=[...f.querySelectorAll('.bk-steps li')];
+let step=1,closingBk=0;
+const val=n=>{const e=f.elements[n];return e&&e.value!==undefined&&!(e instanceof RadioNodeList)?e.value:(f.querySelector('[name='+n+']:checked')||{}).value};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fecha=()=>{const v=f.elements.fecha.value;if(!v)return '';const[y,m,d]=v.split('-');return new Date(y,m-1,d).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})};
+function calc(){const g=G[val('gama')]||G.basica,total=g[1],ap=Math.round(total*.3);return{g,total,ap,hoy:val('tipo')==='completo'?total:ap}}
+function sum(el,extra){const c=calc();el.innerHTML=[['Gama',c.g[0]],['Fecha',fecha()],['Hora',val('hora')+' h']].concat(extra||[]).map(r=>'<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join('')
+ +'<div><span>Total estimado</span><b>'+money(c.total)+'</b></div><div class="tot"><span>'+(val('tipo')==='completo'?'Pagas hoy (completo)':'Pagas hoy (apartado 30&nbsp;%)')+'</span><b>'+money(c.hoy)+'</b></div>'}
+function refresh(){const c=calc();document.getElementById('bk-ap').textContent=money(c.ap)+' hoy';document.getElementById('bk-co').textContent=money(c.total)+' hoy';
+ sum(document.getElementById('bk-sum'));sum(document.getElementById('bk-sum2'));document.getElementById('bk-pay').textContent='Pagar '+money(c.hoy);
+ const t=val('metodo')==='spei';document.getElementById('bk-tarjeta').hidden=t;document.getElementById('bk-spei').hidden=!t;
+ if(t)document.getElementById('bk-pay').textContent='Ya transferí '+money(c.hoy)}
+function err(n,msg){const e=steps[n-1].querySelector('.err');if(e)e.textContent=msg||''}
+function check(n){if(n===1){if(!val('gama'))return 'Elige una gama.';if(!f.elements.fecha.value)return 'Elige una fecha.';if(f.elements.fecha.value<f.elements.fecha.min)return 'Elige una fecha a partir de mañana.';
+  const d=new Date(f.elements.fecha.value+'T12:00');if(d.getDay()===0)return 'Los domingos el estudio descansa: elige otro día.';if(!val('hora'))return 'Elige un horario.'}
+ if(n===2){if(!f.elements.edad.checked)return 'Solo se tatúa a mayores de 18 años.';if(!f.elements.pol.checked)return 'Confirma que leíste las políticas.'}return ''}
+function go(n){if(n>step){const m=check(step);err(step,m);if(m){const first=steps[step-1].querySelector('input:not([type=hidden])');return}}
+ const back=n<step;step=n;refresh();steps.forEach((s,i)=>{s.hidden=i!==n-1;s.classList.toggle('back',back)});
+ dots.forEach((d,i)=>d.classList.toggle('on',i===Math.min(n,3)-1));f.closest('dialog').scrollTop=0;
+ const s=steps[n-1];s.style.animation='none';s.offsetWidth;s.style.animation='';
+ const h=s.querySelector('legend,h3');if(h&&n>1){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}
+function openBk(g){f.reset();const t=new Date();t.setDate(t.getDate()+1);f.elements.fecha.min=iso(t);
+ if(g&&G[g])f.querySelector('[name=gama][value='+g+']').checked=true;steps.forEach(s=>{const e=s.querySelector('.err');if(e)e.textContent=''});
+ const pay=document.getElementById('bk-pay');pay.classList.remove('loading');step=1;go(1);try{bk.showModal()}catch(e){bk.setAttribute('open','')}}
+function closeBk(){if(!bk.open||closingBk)return;if(quiet){bk.close();return}bk.classList.add('closing');closingBk=setTimeout(()=>{bk.classList.remove('closing');bk.close();closingBk=0},220)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(b){e.preventDefault();openBk(b.dataset.book)}});
+f.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(+g.dataset.go);if(e.target.closest('[data-close]'))closeBk()});
+f.addEventListener('change',()=>{refresh();if(step<4)err(step,'')});
+document.getElementById('bkx').onclick=closeBk;document.getElementById('bk-end').onclick=closeBk;
+bk.addEventListener('cancel',e=>{e.preventDefault();closeBk()});
+bk.addEventListener('click',e=>{if(e.target===bk)closeBk()});
+document.getElementById('bk-pay').addEventListener('click',function(){const b=this;b.classList.add('loading');b.textContent='Procesando';
+ setTimeout(()=>{b.classList.remove('loading');const c=calc(),folio='SPM-'+String(Math.floor(1000+Math.random()*9000));
+  document.getElementById('bk-ok-t').textContent=val('tipo')==='completo'?'¡Tu cita quedó pagada!':'¡Tu fecha quedó apartada!';
+  sum(document.getElementById('bk-sum3'),[['Folio',folio],['Método',val('metodo')==='spei'?'Transferencia (demo)':'Tarjeta de prueba ••4242']]);
+  const ok=document.getElementById('bk-ok');let k=0,h='';for(let a=0;a<6.28;a+=.26)h+='<circle cx="'+(50+Math.cos(a)*42).toFixed(1)+'" cy="'+(50+Math.sin(a)*42).toFixed(1)+'" r="2.4" style="--k:'+(k++)+'"/>';
+  [[30,51],[36,57],[42,63],[48,57],[54,51],[60,45],[66,39],[72,33]].forEach(p=>h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.4" style="--k:'+(k++)+'"/>');ok.innerHTML=h;
+  steps[3].classList.add('in');step=3;go(4)},quiet?200:1700)});
+}
 
 // Entrada y salida al hacer scroll.
 const groups=[['#handpoke h2,#handpoke .lead,.three>div',100],['#lineas h2,.line',100],['.ghead',0],['#precios h2,.price,#precios .aside',90],['#proceso h2,.steps li',90],['.pol h2,.pol .lead,.pol .two>div,.pol .aside',90],['#opinion h2,#opinion .lead,#opinion .btn',100],['footer>*',60]];
